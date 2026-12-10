@@ -59,7 +59,10 @@ h3, dt { font-size: 1.25rem; font-weight: 700; }
 .work-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1rem; }
 .featured, .pending, .services article { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .featured { overflow: hidden; }
-.short-player { display: block; width: 100%; aspect-ratio: 4 / 5; border: 0; background: #080e08; }
+.short-player, .gaming-player { display: block; width: 100%; border: 0; background: #080e08; }
+.short-player { aspect-ratio: 4 / 5; }
+.gaming-player { aspect-ratio: 16 / 9; }
+.gaming-project { grid-column: 1 / -1; grid-row: 1; }
 .project-caption { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1.15rem; border-top: 1px solid var(--line); }
 .label { color: var(--green); margin: 0 0 .45rem; }
 .pending-grid, .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
