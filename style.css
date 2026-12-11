@@ -120,3 +120,6 @@ dd { margin: .4rem 0 0; color: var(--muted); line-height: 1.5; }
 .testimonial figcaption strong { color: var(--text); }
 .testimonial img { width: 84px; height: auto; border-radius: 4px; }
 
+
+.motion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1rem; }
+.motion-slot { display: grid; place-items: center; aspect-ratio: 16 / 9; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); background: var(--panel); }
