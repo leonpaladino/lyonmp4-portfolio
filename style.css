@@ -112,5 +112,11 @@ dd { margin: .4rem 0 0; color: var(--muted); line-height: 1.5; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 .testimonial-spaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 1rem; }
-.testimonial-spaces div { min-height: 92px; border: 1px dashed var(--line); border-radius: 8px; background: var(--panel); }
+.testimonial-spaces > div { min-height: 92px; border: 1px dashed var(--line); border-radius: 8px; background: var(--panel); }
+.testimonial { grid-column: 1 / -1; margin: 0; padding: clamp(1.15rem, 4vw, 2.5rem); border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.testimonial blockquote { margin: 0 0 1.35rem; }
+.testimonial blockquote p { margin: 0; max-width: 58ch; color: var(--text); font-size: clamp(1.1rem, 2.1vw, 1.45rem); }
+.testimonial figcaption { justify-content: flex-start; align-items: center; gap: .9rem; padding: 1rem 0 0; color: var(--muted); text-transform: none; letter-spacing: normal; }
+.testimonial figcaption strong { color: var(--text); }
+.testimonial img { width: 84px; height: auto; border-radius: 4px; }
 
