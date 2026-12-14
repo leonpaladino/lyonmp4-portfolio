@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
-<script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css?v=6">
+<script src="script.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,17 +22,24 @@
   </nav>
 </header>
 <main id="main">
-  <section class="hero wrap" aria-labelledby="hero-title">
+  <section class="hero-stage" aria-labelledby="hero-title">
+    <div class="hero wrap">
     <div class="hero-copy">
       <p class="status"><span></span>Available for projects</p>
-      <h1 id="hero-title">Your content.<br>My editing.<br><em>Better results.</em></h1>
-      <p class="intro">Professional video editing for creators, brands and businesses ready to elevate their content.</p>
+      <h1 id="hero-title">Video editing.<br><em>Built around<br>your story.</em></h1>
+      <p class="intro">Long-form videos, short-form edits and motion graphics for creators, brands and podcasts.</p>
       <div class="actions"><a class="button primary" href="#showreel">View my work</a><a class="button outline" href="#contact">Let’s talk</a></div>
     </div>
-    <figure class="hero-art">
-      <img src="lyonmp4.jpg" width="1100" height="1100" alt="LYONMP4’s illustrated avatar against a green backdrop">
-      <figcaption><span>LYONMP4</span><span>VIDEO EDITOR</span></figcaption>
-    </figure>
+    <a class="hero-project" href="#showreel">
+      <img src="https://i.ytimg.com/vi/1BWCuAFdSaY/hqdefault.jpg" width="480" height="360" alt="" fetchpriority="high">
+      <span class="hero-project-caption"><small>Featured edit</small><strong>Who Is Álvaro? The Story Behind Voltra</strong></span>
+    </a>
+    <nav class="project-nav" aria-label="Video categories">
+      <a href="#showreel">Long-Form Content</a>
+      <a href="#motions-graphics">Motion Graphics</a>
+      <a href="#gaming-streaming">Gaming &amp; Streaming</a>
+    </nav>
+    </div>
   </section>
 
   <section class="section wrap about" id="about">
@@ -45,28 +52,60 @@
 
   <section class="section wrap" id="showreel">
     <h2 data-reveal>Long-Form Content<span>.</span></h2>
-    <div class="featured" data-reveal>
-      <iframe class="gaming-player" src="https://www.youtube.com/embed/1BWCuAFdSaY?playsinline=1" title="Who Is Álvaro? The Story Behind Voltra" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    </div>
+    <article class="featured project-card" data-reveal>
+        <a class="project-preview" href="https://www.youtube.com/watch?v=1BWCuAFdSaY" data-video="1BWCuAFdSaY" aria-label="Play Who Is Álvaro? The Story Behind Voltra">
+          <img src="https://i.ytimg.com/vi/1BWCuAFdSaY/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+          <span class="project-play" aria-hidden="true">▶</span>
+        </a>
+        <div class="project-details">
+          <p class="label">Interview editing</p>
+          <h3>Who Is Álvaro? The Story Behind Voltra</h3>
+          <p>Long-form edit that follows Álvaro’s story and the origins of Voltra.</p>
+        </div>
+      </article>
   </section>
 
   <section class="section wrap" id="motions-graphics">
     <h2 data-reveal>Motion Graphics<span>.</span></h2>
-    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem" data-reveal>
-      <div class="featured" style="width: min(100%, 360px)">
-        <iframe class="short-player" style="aspect-ratio: 9 / 16" src="https://www.youtube.com/embed/UZmyuLJkNvI?playsinline=1" title="Graphic Motion Example" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-      </div>
-      <div class="featured" style="width: min(100%, 360px)">
-        <iframe class="short-player" style="aspect-ratio: 9 / 16" src="https://www.youtube.com/embed/5WAUBGpYYZo?playsinline=1" title="Motion Graphics Example 2" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-      </div>
+    <div class="project-grid">
+      <article class="featured project-card project-vertical" data-reveal>
+        <a class="project-preview" href="https://www.youtube.com/watch?v=UZmyuLJkNvI" data-video="UZmyuLJkNvI" aria-label="Play Graphic Motion Example">
+          <img src="https://i.ytimg.com/vi/UZmyuLJkNvI/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+          <span class="project-play" aria-hidden="true">▶</span>
+        </a>
+        <div class="project-details">
+          <p class="label">Motion design</p>
+          <h3>Graphic Motion Example</h3>
+          <p>A short motion graphics example showcasing animation and timing.</p>
+        </div>
+      </article>
+      <article class="featured project-card project-vertical" data-reveal>
+        <a class="project-preview" href="https://www.youtube.com/watch?v=5WAUBGpYYZo" data-video="5WAUBGpYYZo" aria-label="Play Graphic Motions">
+          <img src="https://i.ytimg.com/vi/5WAUBGpYYZo/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+          <span class="project-play" aria-hidden="true">▶</span>
+        </a>
+        <div class="project-details">
+          <p class="label">Motion design</p>
+          <h3>Graphic Motions</h3>
+          <p>A motion graphics study in a six-second format.</p>
+        </div>
+      </article>
     </div>
   </section>
 
   <section class="section wrap" id="gaming-streaming">
     <h2 data-reveal>Gaming &amp; Streaming<span>.</span></h2>
-    <div class="featured" style="max-width: 360px; margin-inline: auto" data-reveal>
-      <iframe class="short-player" style="aspect-ratio: 9 / 16" src="https://www.youtube.com/embed/O5noXnFrY9E?playsinline=1" title="Gaming &amp; Streaming Short" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-    </div>
+    <article class="featured project-card project-vertical" data-reveal>
+        <a class="project-preview" href="https://www.youtube.com/watch?v=O5noXnFrY9E" data-video="O5noXnFrY9E" aria-label="Play JuanGames y Noxus fuera de contexto">
+          <img src="https://i.ytimg.com/vi/O5noXnFrY9E/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+          <span class="project-play" aria-hidden="true">▶</span>
+        </a>
+        <div class="project-details">
+          <p class="label">Gaming highlights</p>
+          <h3>JuanGames y Noxus fuera de contexto</h3>
+          <p>Short-form edit that cuts together out-of-context moments from JuanGames and Noxus.</p>
+        </div>
+      </article>
   </section>
 
   <section class="section wrap" id="services">
