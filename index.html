@@ -1,177 +1,621 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="LYONMP4 is León’s independent video editing portfolio for creators, brands, and businesses worldwide.">
 <title>LYONMP4 — Video Editing by León</title>
+<meta name="description" content="LYONMP4 is León’s independent video editing portfolio for creators, brands, and businesses worldwide. Long-form, short-form, podcasts, gaming and motion graphics.">
+<meta name="theme-color" content="#080e09">
 <link rel="icon" href="lyonmp4.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LYONMP4 — Video Editing by León">
+<meta property="og:description" content="Video editing built around your story. Long-form, short-form, podcasts, gaming and motion graphics.">
+<meta property="og:image" content="https://leonpaladino.github.io/lyonmp4-portfolio/leon-outdoor.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
-<script src="script.js?v=2" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#080e09; --panel:#0f1a11; --panel2:#142016; --line:#2b3d2b;
+  --text:#f3f6ee; --mute:#a8b6a6;
+  --lime:#b4f34d; --teal:#52d6a4; --cream:#efe8d2;
+  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pad:clamp(1.25rem,4vw,3.5rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lime);color:var(--ink)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-999px;top:0;background:var(--lime);color:var(--ink);padding:.6rem 1rem;z-index:100}
+.skip:focus{left:1rem;top:1rem}
+main,footer{position:relative;z-index:1}
+
+/* Motion-graphics background */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,transparent 30%,rgba(8,14,9,.55) 100%)}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(8,14,9,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:4.25rem;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+nav.main{display:flex;gap:2rem;font-size:.95rem;color:var(--mute)}
+nav.main a{transition:color .2s}
+nav.main a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;padding:.8rem 1.35rem;border-radius:999px;border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s;cursor:pointer;font-family:var(--body);color:var(--text);background:transparent}
+.btn:hover{border-color:var(--lime);color:var(--lime)}
+.btn.solid{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.btn.solid:hover{background:var(--text);border-color:var(--text);color:var(--ink)}
+.btn.sm{padding:.55rem 1.05rem;font-size:.9rem}
+
+/* Hero */
+.hero{padding:clamp(3rem,7vw,6rem) 0 clamp(2.5rem,5vw,4rem)}
+.status{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--mute);border:1px solid var(--line);background:rgba(8,14,9,.6);padding:.4rem .9rem;border-radius:999px;margin-bottom:1.75rem}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,243,77,.6)}70%,100%{box-shadow:0 0 0 9px rgba(180,243,77,0)}}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.9rem,9.2vw,8.2rem);line-height:.94;letter-spacing:-.045em;max-width:12ch}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;transform:translateY(110%);animation:up .95s cubic-bezier(.2,.85,.2,1) forwards;animation-delay:calc(var(--i)*.1s + .15s)}
+@keyframes up{to{transform:none}}
+.hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2rem;margin-top:2rem}
+.hero-row p{max-width:34rem;color:var(--mute);font-size:1.15rem}
+.hero-row .actions{display:flex;gap:.75rem;flex-wrap:wrap}
+
+.featured{position:relative;display:block;margin-top:clamp(2rem,4vw,3.25rem);border-radius:18px;overflow:hidden;background:var(--panel);aspect-ratio:16/8.2;border:1px solid var(--line);cursor:pointer;width:100%;padding:0;color:inherit;text-align:left;font:inherit}
+.featured img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.featured:hover img{transform:scale(1.035)}
+.featured::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,9,0) 40%,rgba(8,14,9,.9) 100%)}
+.featured .cap{position:absolute;left:clamp(1rem,2.5vw,2rem);bottom:clamp(1rem,2.5vw,1.8rem);z-index:2;max-width:70%}
+.featured .cap small{display:block;color:var(--lime);font-weight:600;font-size:.85rem;margin-bottom:.3rem}
+.featured .cap strong{font-family:var(--display);font-size:clamp(1.3rem,3vw,2.4rem);line-height:1.1;letter-spacing:-.025em;font-weight:700}
+.playbtn{position:absolute;right:clamp(1rem,2.5vw,2rem);bottom:clamp(1rem,2.5vw,1.8rem);z-index:2;width:76px;height:76px;border-radius:50%;background:var(--lime);display:grid;place-items:center;transition:transform .3s}
+.playbtn svg{width:26px;height:26px;margin-left:4px;fill:var(--ink)}
+.featured:hover .playbtn{transform:scale(1.12)}
+
+/* Timeline strip */
+.timeline{position:relative;margin-top:1.25rem;padding-top:1.7rem;user-select:none}
+.ruler{position:absolute;top:0;left:0;right:0;height:1.1rem;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 3.1%);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.track{display:flex;gap:4px;height:3.1rem}
+.clip{display:flex;align-items:center;padding:0 .9rem;border-radius:6px;font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;color:var(--ink);transition:filter .2s;position:relative}
+.clip:hover{filter:brightness(1.1)}
+.clip.c1{flex:46;background:var(--lime)}
+.clip.c2{flex:30;background:var(--cream)}
+.clip.c3{flex:24;background:var(--teal)}
+.clip::after{content:"";position:absolute;inset:auto 0 0 0;height:36%;background:repeating-linear-gradient(90deg,rgba(8,14,9,.28) 0 2px,transparent 2px 5px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.playhead{position:absolute;top:0;bottom:-6px;left:0;width:2px;background:var(--text);z-index:3;pointer-events:none;transition:left 2.4s cubic-bezier(.65,0,.25,1)}
+.playhead::before{content:"";position:absolute;top:-1px;left:-6px;width:14px;height:12px;background:var(--text);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+.playhead.live{transition:none}
+
+/* Kinetic marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(8,14,9,.55);padding:1.4rem 0}
+.mq{display:flex;align-items:center;gap:2.5rem;width:max-content;animation:mq 42s linear infinite;font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,5.5rem);letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.mq span{color:transparent;-webkit-text-stroke:1.5px var(--text)}
+.mq span.f{color:var(--lime);-webkit-text-stroke:0}
+.mq i{width:.38em;height:.38em;background:var(--lime);flex:none;animation:spin 5s cubic-bezier(.7,0,.3,1) infinite}
+.marquee:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes spin{0%,35%{transform:rotate(0)}65%,100%{transform:rotate(180deg)}}
+
+/* Sections */
+section{padding:clamp(4rem,9vw,8rem) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:clamp(2rem,4vw,3.5rem)}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5.5vw,4.4rem);line-height:1;letter-spacing:-.04em}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{font:inherit;font-size:.9rem;font-weight:500;color:var(--mute);background:rgba(8,14,9,.6);border:1px solid var(--line);padding:.5rem 1rem;border-radius:999px;cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--text);border-color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+
+/* Work */
+.work-stack{display:grid;gap:1.25rem}
+.vrow{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center}
+.card{position:relative;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;display:flex;flex-direction:column;scroll-margin-top:6rem;transition:border-color .3s}
+.card:hover{border-color:var(--lime)}
+.card.wide{width:100%}
+.card.tall{flex:1 1 260px;max-width:340px}
+.card .thumb{position:relative;overflow:hidden;background:#000}
+.card.wide .thumb{aspect-ratio:16/9;max-height:640px;width:100%}
+.card.tall .thumb{aspect-ratio:9/16}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.05)}
+.card .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,14,9,.3);opacity:0;transition:opacity .3s}
+.card:hover .play,.card:focus-visible .play{opacity:1}
+.card .play span{width:64px;height:64px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+.card .play svg{width:22px;height:22px;margin-left:3px;fill:var(--ink)}
+.card .meta{padding:1.2rem 1.35rem 1.45rem}
+.card .tag{display:inline-block;font-size:.82rem;font-weight:600;margin-bottom:.45rem}
+.card[data-cat="long"] .tag{color:var(--lime)}
+.card[data-cat="motion"] .tag{color:var(--cream)}
+.card[data-cat="gaming"] .tag{color:var(--teal)}
+.card h3{font-family:var(--display);font-size:1.3rem;line-height:1.2;letter-spacing:-.02em;font-weight:700;margin-bottom:.4rem}
+.card p{color:var(--mute);font-size:.98rem}
+.card.hide{display:none}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.photos{position:relative;padding-bottom:3.5rem}
+.photos .p1{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:var(--panel)}
+.photos .p1 img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.photos .p2{position:absolute;right:-1.2rem;bottom:0;width:46%;aspect-ratio:1;border-radius:14px;overflow:hidden;border:3px solid var(--ink);box-shadow:0 0 0 1px var(--line)}
+.photos .p2 img{width:100%;height:100%;object-fit:cover;object-position:center 8%}
+.about h2{margin-bottom:1.75rem}
+.about p{color:var(--mute);margin-bottom:1.1rem;max-width:38rem}
+.about p:first-of-type{color:var(--text);font-size:1.3rem;line-height:1.5}
+
+/* Services */
+.services{background:rgba(15,26,17,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.svc{border-top:1px solid var(--line)}
+.svc li{list-style:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem;padding:1.7rem 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .35s}
+.svc li:hover{padding-left:1rem}
+.svc li:hover h3{color:var(--lime)}
+.svc h3{font-family:var(--display);font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.03em;font-weight:700;line-height:1.1;transition:color .25s}
+.svc p{color:var(--mute);max-width:32rem}
+
+/* Why */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2.25rem 2rem}
+.why div{border-left:2px solid var(--lime);padding-left:1.1rem}
+.why h3{font-family:var(--display);font-size:1.2rem;font-weight:700;letter-spacing:-.015em;margin-bottom:.4rem;line-height:1.2}
+.why p{color:var(--mute);font-size:.98rem}
+
+/* Testimonial */
+.quote{background:rgba(15,26,17,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+blockquote{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3.8vw,3.1rem);line-height:1.15;letter-spacing:-.03em;max-width:28ch}
+.who{display:flex;align-items:center;gap:1rem;margin-top:2.25rem}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.who b{display:block}
+.who span{color:var(--mute);font-size:.95rem}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:var(--line)}
+.step{position:relative;padding-right:1.5rem}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:var(--ink);border:1px solid var(--lime);color:var(--lime);font-size:.85rem;font-weight:600;position:relative;z-index:1;margin-bottom:1.25rem}
+.step h3{font-family:var(--display);font-size:1.2rem;font-weight:700;letter-spacing:-.015em;margin-bottom:.4rem}
+.step p{color:var(--mute);font-size:.96rem}
+
+/* Contact */
+.contact{border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(2.6rem,8.5vw,7.5rem);letter-spacing:-.05em;line-height:.95;max-width:13ch;margin-bottom:2.5rem}
+.contact .lead{color:var(--mute);margin-bottom:1.5rem;font-size:1.15rem}
+.mail{display:inline-block;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,3.2vw,2.4rem);letter-spacing:-.025em;border-bottom:2px solid var(--lime);padding-bottom:.2rem;transition:color .2s;word-break:break-all}
+.mail:hover{color:var(--lime)}
+.socials{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.5rem;align-items:center}
+#copy-status{color:var(--lime);font-size:.9rem;min-height:1.4em}
+footer{border-top:1px solid var(--line);padding:1.75rem 0;color:var(--mute);font-size:.92rem;background:rgba(8,14,9,.8)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+/* Lightbox */
+dialog{border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;padding:var(--pad);color:var(--text)}
+dialog::backdrop{background:rgba(4,7,5,.93);backdrop-filter:blur(6px)}
+dialog[open]{display:grid;place-items:center}
+.frame{width:min(1100px,100%);position:relative}
+.frame.v{width:min(100%,calc(74vh*9/16))}
+.frame .ratio{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.frame.v .ratio{aspect-ratio:9/16}
+.frame iframe{width:100%;height:100%;border:0}
+.close{position:absolute;right:0;top:-3rem}
+.frame .vt{margin-top:1rem;font-family:var(--display);font-size:1.2rem;font-weight:700}
+
+/* Responsive */
+@media (max-width:900px){
+  nav.main{display:none}
+  .about{grid-template-columns:1fr}
+  .photos{max-width:420px}
+  .photos .p2{right:-.5rem}
+  .svc li{grid-template-columns:1fr;gap:.4rem}
+  .steps{grid-template-columns:1fr;gap:1.75rem}
+  .steps::before{left:14px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .step{padding-left:3rem;padding-right:0}
+  .step::before{position:absolute;left:0;top:0;margin:0}
+  .featured{aspect-ratio:16/10}
+  .featured .cap{max-width:62%}
+  .playbtn{width:60px;height:60px}
+  .clip{font-size:.72rem;padding:0 .5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .w>span{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="header" id="top">
-  <nav class="wrap nav" aria-label="Main navigation">
-    <a class="brand" href="#top"><img src="lyonmp4.jpg" width="34" height="34" alt="">LYONMP4<span>.</span></a>
-    <div class="nav-links"><a href="#showreel">Work</a><a href="#services">Services</a><a href="#about">About</a></div>
-    <a class="button outline" href="#contact">Let’s talk</a>
-  </nav>
-</header>
-<main id="main">
-  <section class="hero-stage" aria-labelledby="hero-title">
-    <div class="hero wrap">
-    <div class="hero-copy">
-      <p class="status"><span></span>Available for projects</p>
-      <h1 id="hero-title">Video editing.<br><em>Built around<br>your story.</em></h1>
-      <p class="intro">Long-form videos, short-form edits and motion graphics for creators, brands and podcasts.</p>
-      <div class="actions"><a class="button primary" href="#showreel">View my work</a><a class="button outline" href="#contact">Let’s talk</a></div>
-    </div>
-    <a class="hero-project" href="#showreel">
-      <img src="https://i.ytimg.com/vi/1BWCuAFdSaY/hqdefault.jpg" width="480" height="360" alt="" fetchpriority="high">
-      <span class="hero-project-caption"><small>Featured edit</small><strong>Who Is Álvaro? The Story Behind Voltra</strong></span>
-    </a>
-    <nav class="project-nav" aria-label="Video categories">
-      <a href="#showreel">Long-Form Content</a>
-      <a href="#motions-graphics">Motion Graphics</a>
-      <a href="#gaming-streaming">Gaming &amp; Streaming</a>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="LYONMP4 home"><img src="lyonmp4.jpg" alt="">LYONMP4.</a>
+    <nav class="main" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
     </nav>
+    <a class="btn solid sm" href="#contact">Let’s talk</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="status"><i></i>Available for projects</div>
+      <h1 aria-label="Video editing built around your story.">
+        <span class="w" aria-hidden="true"><span style="--i:0">Video</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:1">editing</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:2">built</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:3">around</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:4">your</span></span>
+        <span class="w" aria-hidden="true"><span style="--i:5">story.</span></span>
+      </h1>
+      <div class="hero-row">
+        <p>Long-form videos, short-form edits and motion graphics for creators, brands and podcasts.</p>
+        <div class="actions">
+          <a class="btn solid" href="#work">View my work</a>
+          <a class="btn" href="#contact">Let’s talk</a>
+        </div>
+      </div>
+
+      <button class="featured" data-video="1BWCuAFdSaY" data-title="Who Is Álvaro? The Story Behind Voltra" aria-label="Play featured edit: Who Is Álvaro? The Story Behind Voltra">
+        <img src="https://i.ytimg.com/vi/1BWCuAFdSaY/hqdefault.jpg" alt="Thumbnail of the featured edit" fetchpriority="high">
+        <div class="cap"><small>Featured edit</small><strong>Who Is Álvaro? The Story Behind Voltra</strong></div>
+        <span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span>
+      </button>
+
+      <div class="timeline" id="timeline" aria-label="Work categories">
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="playhead" id="playhead" aria-hidden="true"></div>
+        <div class="track">
+          <a class="clip c1" href="#long-form">Long-form content</a>
+          <a class="clip c2" href="#motion">Motion graphics</a>
+          <a class="clip c3" href="#gaming">Gaming &amp; streaming</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="mq">
+      <span class="f">Short-form</span><i></i><span>Long-form</span><i></i><span class="f">Podcasts</span><i></i><span>Gaming</span><i></i><span class="f">Commercial</span><i></i><span>Motion graphics</span><i></i>
+      <span class="f">Short-form</span><i></i><span>Long-form</span><i></i><span class="f">Podcasts</span><i></i><span>Gaming</span><i></i><span class="f">Commercial</span><i></i><span>Motion graphics</span><i></i>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Selected work.</h2>
+        <div class="filters" role="group" aria-label="Filter work">
+          <button class="chip" data-f="all" aria-pressed="true">All</button>
+          <button class="chip" data-f="long" aria-pressed="false">Long-form</button>
+          <button class="chip" data-f="motion" aria-pressed="false">Motion graphics</button>
+          <button class="chip" data-f="gaming" aria-pressed="false">Gaming &amp; streaming</button>
+        </div>
+      </div>
+
+      <div class="work-stack">
+        <button class="card wide" id="long-form" data-cat="long" data-video="1BWCuAFdSaY" data-title="Who Is Álvaro? The Story Behind Voltra">
+          <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/1BWCuAFdSaY/hqdefault.jpg" alt="Who Is Álvaro? The Story Behind Voltra"><div class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></div></div>
+          <div class="meta"><span class="tag">Long-form content · Interview editing</span><h3>Who Is Álvaro? The Story Behind Voltra</h3><p>Long-form edit that follows Álvaro’s story and the origins of Voltra.</p></div>
+        </button>
+
+        <div class="vrow">
+          <button class="card tall" id="motion" data-cat="motion" data-vertical="1" data-video="UZmyuLJkNvI" data-title="Graphic Motion Example">
+            <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/UZmyuLJkNvI/hqdefault.jpg" alt="Graphic Motion Example"><div class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></div></div>
+            <div class="meta"><span class="tag">Motion graphics · Motion design</span><h3>Graphic Motion Example</h3><p>A short motion graphics example showcasing animation and timing.</p></div>
+          </button>
+
+          <button class="card tall" data-cat="motion" data-vertical="1" data-video="5WAUBGpYYZo" data-title="Graphic Motions">
+            <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/5WAUBGpYYZo/hqdefault.jpg" alt="Graphic Motions"><div class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></div></div>
+            <div class="meta"><span class="tag">Motion graphics · Motion design</span><h3>Graphic Motions</h3><p>A motion graphics study in a six-second format.</p></div>
+          </button>
+
+          <button class="card tall" id="gaming" data-cat="gaming" data-vertical="1" data-video="O5noXnFrY9E" data-title="JuanGames y Noxus fuera de contexto">
+            <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/O5noXnFrY9E/hqdefault.jpg" alt="JuanGames y Noxus fuera de contexto"><div class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></div></div>
+            <div class="meta"><span class="tag">Gaming &amp; streaming · Gaming highlights</span><h3>JuanGames y Noxus fuera de contexto</h3><p>Short-form edit that cuts together out-of-context moments from JuanGames and Noxus.</p></div>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section wrap about" id="about">
-    <img src="leon-outdoor.jpg" width="1192" height="1600" alt="León wearing a suit outdoors" loading="lazy" style="object-fit: cover; object-position: center 8%; aspect-ratio: 16 / 11" data-reveal>
-    <div data-reveal><h2>About me<span>.</span></h2>
-    <p>I'm León, a freelance video editor and the creative mind behind LYONMP4.</p>
-    <p>I specialize in crafting engaging, high-quality content for creators, brands, and businesses worldwide. From short-form content and podcasts to YouTube videos and gaming highlights, I combine creative storytelling, dynamic visuals, and attention to detail to bring every project to life.</p>
-    <p>My mission is to elevate your content, strengthen your digital presence, and give you more time to focus on what you do best.</p></div>
-  </section>
-
-  <section class="section wrap" id="showreel">
-    <h2 data-reveal>Long-Form Content<span>.</span></h2>
-    <article class="featured project-card" data-reveal>
-        <a class="project-preview" href="https://www.youtube.com/watch?v=1BWCuAFdSaY" data-video="1BWCuAFdSaY" aria-label="Play Who Is Álvaro? The Story Behind Voltra">
-          <img src="https://i.ytimg.com/vi/1BWCuAFdSaY/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
-          <span class="project-play" aria-hidden="true">▶</span>
-        </a>
-        <div class="project-details">
-          <p class="label">Interview editing</p>
-          <h3>Who Is Álvaro? The Story Behind Voltra</h3>
-          <p>Long-form edit that follows Álvaro’s story and the origins of Voltra.</p>
-        </div>
-      </article>
-  </section>
-
-  <section class="section wrap" id="motions-graphics">
-    <h2 data-reveal>Motion Graphics<span>.</span></h2>
-    <div class="project-grid">
-      <article class="featured project-card project-vertical" data-reveal>
-        <a class="project-preview" href="https://www.youtube.com/watch?v=UZmyuLJkNvI" data-video="UZmyuLJkNvI" aria-label="Play Graphic Motion Example">
-          <img src="https://i.ytimg.com/vi/UZmyuLJkNvI/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
-          <span class="project-play" aria-hidden="true">▶</span>
-        </a>
-        <div class="project-details">
-          <p class="label">Motion design</p>
-          <h3>Graphic Motion Example</h3>
-          <p>A short motion graphics example showcasing animation and timing.</p>
-        </div>
-      </article>
-      <article class="featured project-card project-vertical" data-reveal>
-        <a class="project-preview" href="https://www.youtube.com/watch?v=5WAUBGpYYZo" data-video="5WAUBGpYYZo" aria-label="Play Graphic Motions">
-          <img src="https://i.ytimg.com/vi/5WAUBGpYYZo/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
-          <span class="project-play" aria-hidden="true">▶</span>
-        </a>
-        <div class="project-details">
-          <p class="label">Motion design</p>
-          <h3>Graphic Motions</h3>
-          <p>A motion graphics study in a six-second format.</p>
-        </div>
-      </article>
+  <!-- ABOUT -->
+  <section id="about" style="padding-top:0">
+    <div class="wrap about">
+      <div class="photos">
+        <div class="p1"><img loading="lazy" src="leon-portrait.jpg" alt="León smiling in a black suit"></div>
+        <div class="p2"><img loading="lazy" src="leon-outdoor.jpg" alt="León wearing a suit outdoors"></div>
+      </div>
+      <div>
+        <h2>About me.</h2>
+        <p>I’m León, a freelance video editor and the creative mind behind LYONMP4.</p>
+        <p>I specialize in crafting engaging, high-quality content for creators, brands, and businesses worldwide. From short-form content and podcasts to YouTube videos and gaming highlights, I combine creative storytelling, dynamic visuals, and attention to detail to bring every project to life.</p>
+        <p>My mission is to elevate your content, strengthen your digital presence, and give you more time to focus on what you do best.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section wrap" id="gaming-streaming">
-    <h2 data-reveal>Gaming &amp; Streaming<span>.</span></h2>
-    <article class="featured project-card project-vertical" data-reveal>
-        <a class="project-preview" href="https://www.youtube.com/watch?v=O5noXnFrY9E" data-video="O5noXnFrY9E" aria-label="Play JuanGames y Noxus fuera de contexto">
-          <img src="https://i.ytimg.com/vi/O5noXnFrY9E/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
-          <span class="project-play" aria-hidden="true">▶</span>
-        </a>
-        <div class="project-details">
-          <p class="label">Gaming highlights</p>
-          <h3>JuanGames y Noxus fuera de contexto</h3>
-          <p>Short-form edit that cuts together out-of-context moments from JuanGames and Noxus.</p>
-        </div>
-      </article>
-  </section>
-
-  <section class="section wrap" id="services">
-    <h2 data-reveal>What I do<span>.</span></h2>
-    <div class="services" data-reveal>
-      <article><h3>Short-form Editing</h3><p>Engaging Reels, TikToks and YouTube Shorts.</p></article>
-      <article><h3>Long-form Editing</h3><p>YouTube videos with compelling storytelling.</p></article>
-      <article><h3>Podcast Editing</h3><p>Turning conversations into engaging content.</p></article>
-      <article><h3>Gaming &amp; Streaming</h3><p>Stream highlights and gaming videos.</p></article>
-      <article><h3>Commercial Editing</h3><p>Professional content for brands and businesses.</p></article>
-      <article><h3>Motion Graphics</h3><p>Dynamic typography and visual animations.</p></article>
-    </div>
-  </section>
-
-  <section class="section wrap split" id="why">
-    <div data-reveal><h2>Why work<br>with me<span>?</span></h2></div>
-    <dl class="benefits" data-reveal>
-      <div><dt>Fast turnaround</dt><dd>Reliable delivery without compromising quality.</dd></div>
-      <div><dt>Retention-focused editing</dt><dd>Editing designed to keep viewers engaged.</dd></div>
-      <div><dt>Clear communication</dt><dd>Transparent and consistent communication.</dd></div>
-      <div><dt>Custom editing style</dt><dd>Every video tailored to your brand and audience.</dd></div>
-      <div><dt>Long-term collaboration</dt><dd>Consistent support for your content needs.</dd></div>
-    </dl>
-  </section>
-
-  <section class="section wrap" id="testimonials">
-    <h2 data-reveal>Testimonials<span>.</span></h2>
-    <div class="testimonial-spaces" data-reveal>
-      <figure class="testimonial">
-        <blockquote lang="es"><p>“León es un chico muy profesional, sabe lo que hace, y cumplió con lo que queríamos, estamos felices con los reels que nos editó”</p></blockquote>
-        <figcaption>
-          <img src="fiphsa-logo.jpg" width="692" height="522" alt="" loading="lazy">
-          <span><strong lang="es">Ferretería FIPHSA</strong><br>Buenos Aires, Argentina</span>
-        </figcaption>
-      </figure>
-      <div aria-hidden="true"></div>
-      <div aria-hidden="true"></div>
-    </div>
-  </section>
-
-  <section class="section wrap" id="workflow">
-    <h2 data-reveal>How I work<span>.</span></h2>
-    <ol class="workflow" data-reveal>
-      <li><h3>Discovery</h3><p>We discuss your goals, audience and creative vision.</p></li>
-      <li><h3>Footage &amp; Brief</h3><p>You provide the footage, references and requirements.</p></li>
-      <li><h3>Editing</h3><p>I transform your footage into engaging content.</p></li>
-      <li><h3>Feedback &amp; Revisions</h3><p>We refine the edit based on your feedback.</p></li>
-      <li><h3>Final Delivery</h3><p>You receive your finished, ready-to-publish video.</p></li>
-    </ol>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap" data-reveal>
-      <p class="label">Have a project in mind?</p>
-      <h2>Let’s create something<br>great together<span>.</span></h2>
-      <a class="button primary" href="https://x.com/lyonmp4">Start a project</a>
-      <ul class="socials">
-        <li><a href="mailto:contact.lyonmp4@gmail.com">Email</a></li>
-        <li><a href="https://www.instagram.com/lyonmp4_/">Instagram</a></li>
-        <li><a href="https://x.com/lyonmp4">X</a></li>
-        <li><a href="https://www.youtube.com/@lyonmp4">YouTube</a></li>
-        <li><button class="text-button" id="discord" type="button" title="Copy Discord username">Discord</button><span id="copy-status" role="status"></span></li>
+  <!-- SERVICES -->
+  <section id="services" class="services">
+    <div class="wrap">
+      <div class="sec-head"><h2>What I do.</h2></div>
+      <ul class="svc">
+        <li><h3>Short-form editing</h3><p>Engaging Reels, TikToks and YouTube Shorts.</p></li>
+        <li><h3>Long-form editing</h3><p>YouTube videos with compelling storytelling.</p></li>
+        <li><h3>Podcast editing</h3><p>Turning conversations into engaging content.</p></li>
+        <li><h3>Gaming &amp; streaming</h3><p>Stream highlights and gaming videos.</p></li>
+        <li><h3>Commercial editing</h3><p>Professional content for brands and businesses.</p></li>
+        <li><h3>Motion graphics</h3><p>Dynamic typography and visual animations.</p></li>
       </ul>
     </div>
   </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head"><h2>Why work with me?</h2></div>
+      <div class="why">
+        <div><h3>Fast turnaround</h3><p>Reliable delivery without compromising quality.</p></div>
+        <div><h3>Retention-focused editing</h3><p>Editing designed to keep viewers engaged.</p></div>
+        <div><h3>Clear communication</h3><p>Transparent and consistent communication.</p></div>
+        <div><h3>Custom editing style</h3><p>Every video tailored to your brand and audience.</p></div>
+        <div><h3>Long-term collaboration</h3><p>Consistent support for your content needs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="quote" aria-label="Testimonial">
+    <div class="wrap">
+      <blockquote lang="es">“León es un chico muy profesional, sabe lo que hace, y cumplió con lo que queríamos, estamos felices con los reels que nos editó”</blockquote>
+      <div class="who">
+        <img loading="lazy" src="fiphsa-logo.jpg" alt="Ferretería FIPHSA logo">
+        <div><b lang="es">Ferretería FIPHSA</b><span>Buenos Aires, Argentina</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head"><h2>How I work.</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Discovery</h3><p>We discuss your goals, audience and creative vision.</p></div>
+        <div class="step"><h3>Footage &amp; brief</h3><p>You provide the footage, references and requirements.</p></div>
+        <div class="step"><h3>Editing</h3><p>I transform your footage into engaging content.</p></div>
+        <div class="step"><h3>Feedback &amp; revisions</h3><p>We refine the edit based on your feedback.</p></div>
+        <div class="step"><h3>Final delivery</h3><p>You receive your finished, ready-to-publish video.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let’s create something great together.</h2>
+      <p class="lead">Have a project in mind? Send me a message.</p>
+      <a class="mail" href="mailto:contact.lyonmp4@gmail.com">contact.lyonmp4@gmail.com</a>
+      <div class="socials">
+        <a class="btn solid" href="https://x.com/lyonmp4" target="_blank" rel="noopener">Start a project</a>
+        <a class="btn" href="https://www.instagram.com/lyonmp4_/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn" href="https://x.com/lyonmp4" target="_blank" rel="noopener">X</a>
+        <a class="btn" href="https://www.youtube.com/@lyonmp4" target="_blank" rel="noopener">YouTube</a>
+        <button class="btn" id="discord" type="button" title="Copy Discord username">Discord</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="wrap footer"><a class="brand" href="#top">LYONMP4<span>.</span></a><small>Video editing by León</small></footer>
+
+<footer>
+  <div class="wrap">
+    <a href="#top" class="brand" style="font-size:1rem">LYONMP4.</a>
+    <span>Video editing by León</span>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Video player">
+  <div class="frame" id="lbFrameBox">
+    <button class="btn sm close" id="lbClose">Close</button>
+    <div class="ratio"><iframe id="lbFrame" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="vt" id="lbTitle"></div>
+    <a class="btn sm" id="lbYT" href="#" target="_blank" rel="noopener" style="margin-top:.75rem">Watch on YouTube</a>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  /* ---------- Lightbox ---------- */
+  var lb=document.getElementById('lb'),box=document.getElementById('lbFrameBox'),fr=document.getElementById('lbFrame'),
+      tt=document.getElementById('lbTitle'),yt=document.getElementById('lbYT'),last=null;
+  function open(el){
+    last=el;
+    var id=el.dataset.video;
+    box.classList.toggle('v',el.dataset.vertical==='1');
+    fr.title=el.dataset.title;
+    fr.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+    tt.textContent=el.dataset.title;
+    yt.href='https://www.youtube.com/watch?v='+id;
+    if(lb.showModal){lb.showModal()}else{lb.setAttribute('open','')}
+  }
+  function close(){
+    fr.removeAttribute('src');
+    if(lb.close){lb.close()}else{lb.removeAttribute('open')}
+    if(last){last.focus()}
+  }
+  document.querySelectorAll('[data-video]').forEach(function(el){el.addEventListener('click',function(){open(el)})});
+  document.getElementById('lbClose').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb){close()}});
+  lb.addEventListener('cancel',function(){fr.removeAttribute('src');if(last){last.focus()}});
+
+  /* ---------- Filters ---------- */
+  var chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('.card');
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+      cards.forEach(function(card){card.classList.toggle('hide',c.dataset.f!=='all'&&card.dataset.cat!==c.dataset.f)});
+    });
+  });
+
+  /* ---------- Discord ---------- */
+  var dn='leonpaladino_',st=document.getElementById('copy-status');
+  document.getElementById('discord').addEventListener('click',function(){
+    function done(){st.textContent='Copied '+dn}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(dn).then(done,function(){st.textContent='Discord: '+dn})}
+    else{st.textContent='Discord: '+dn}
+  });
+
+  /* ---------- Timeline playhead ---------- */
+  var tl=document.getElementById('timeline'),ph=document.getElementById('playhead'),rest='34%';
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ph.style.left=rest}else{setTimeout(function(){ph.style.left=rest},700)}
+  tl.addEventListener('pointermove',function(e){
+    var r=tl.getBoundingClientRect();
+    ph.classList.add('live');
+    ph.style.left=Math.max(0,Math.min(r.width,e.clientX-r.left))+'px';
+  });
+  tl.addEventListener('pointerleave',function(){ph.classList.remove('live');ph.style.left=rest});
+
+  /* ---------- Motion-graphics background ---------- */
+  var cv=document.getElementById('fx'),g=cv.getContext('2d');
+  var W=0,H=0,dpr=1,mx=-9999,my=-9999,smx=0,smy=0,ripples=[];
+  var LIME='180,243,77',WHITE='243,246,238',TEAL='82,214,164',CREAM='239,232,210';
+  function rnd(n){var s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function eIO(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function eOutBack(t){var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}
+  function eIn(t){return t*t*t}
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    W=window.innerWidth;H=window.innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;
+    g.setTransform(dpr,0,0,dpr,0,0);
+    if(reduce){frame(6)}
+  }
+
+  /* Shape definitions: each loops forever, re-spawning in a new spot each cycle */
+  var kinds=['ring','square','tri','cross','arc','dots','ring','square','tri','cross','arc','dots'];
+  var shapes=kinds.map(function(k,i){
+    return {k:k,id:i+1,period:5.5+rnd(i+3)*3.5,off:rnd(i+9)*8,col:i%3===0?LIME:(i%3===1?WHITE:(i%4===0?TEAL:CREAM)),fill:i%5===2}
+  });
+
+  function drawShape(s,t){
+    var T=t+s.off,cyc=Math.floor(T/s.period),p=(T/s.period)-cyc;
+    var u=Math.min(W,H)/900;
+    var size=(46+rnd(s.id*7+cyc)*86)*Math.max(.6,u);
+    var px=(.06+rnd(s.id*13+cyc*3.1)*.88)*W+(smx-W/2)*-.02*(s.id%4+1);
+    var py=(.08+rnd(s.id*17+cyc*1.7)*.84)*H+(smy-H/2)*-.02*(s.id%4+1);
+    var dir=rnd(s.id*5+cyc)>.5?1:-1;
+    var sc=p<.22?eOutBack(p/.22):(p>.82?1-eIn((p-.82)/.18):1);
+    if(sc<=0.001)return;
+    var rot=(p<.32?0:(p<.72?eIO((p-.32)/.4):1))*Math.PI/2*dir+rnd(s.id+cyc)*.8;
+    var a=.34;
+    g.save();
+    g.translate(px,py);
+    g.strokeStyle='rgba('+s.col+','+a+')';
+    g.fillStyle='rgba('+s.col+','+(s.fill?.14:0)+')';
+    g.lineWidth=2;g.lineJoin='miter';
+    var r=size*.5*sc;
+    if(s.k==='ring'){
+      var st=-Math.PI/2,len;
+      if(p<.5){len=eIO(clamp(p/.5,0,1))*Math.PI*2}else{st+=eIO(clamp((p-.5)/.5,0,1))*Math.PI*2;len=Math.PI*2-(st+Math.PI/2)}
+      g.beginPath();g.arc(0,0,size*.5,st,st+Math.max(0,len));g.stroke();
+      g.beginPath();g.arc(0,0,size*.12*sc,0,Math.PI*2);g.fillStyle='rgba('+s.col+',.5)';g.fill();
+    }else if(s.k==='square'){
+      g.rotate(rot);g.beginPath();g.rect(-r,-r,r*2,r*2);if(s.fill)g.fill();g.stroke();
+      g.beginPath();g.rect(-r*.45,-r*.45,r*.9,r*.9);g.stroke();
+    }else if(s.k==='tri'){
+      g.rotate(rot);g.beginPath();g.moveTo(0,-r);g.lineTo(r*.95,r*.8);g.lineTo(-r*.95,r*.8);g.closePath();if(s.fill)g.fill();g.stroke();
+    }else if(s.k==='cross'){
+      g.rotate(rot);g.lineWidth=3;g.beginPath();g.moveTo(-r,0);g.lineTo(r,0);g.moveTo(0,-r);g.lineTo(0,r);g.stroke();
+    }else if(s.k==='arc'){
+      g.rotate(rot);g.lineWidth=Math.max(6,size*.12);g.lineCap='butt';g.strokeStyle='rgba('+s.col+',.22)';
+      g.beginPath();g.arc(0,0,r,0,Math.PI);g.stroke();
+    }else{
+      g.fillStyle='rgba('+s.col+',.55)';
+      for(var d=0;d<3;d++){
+        var q=clamp(p*4-d*.35,0,1),rr=eOutBack(q)*size*.09*(p>.82?sc:1);
+        if(rr>0){g.beginPath();g.arc((d-1)*size*.3,0,Math.max(0,rr),0,Math.PI*2);g.fill()}
+      }
+    }
+    g.restore();
+  }
+
+  /* Lines that draw on and trim off */
+  var lines=[0,1,2,3,4].map(function(i){return {id:i+1,period:7+rnd(i+21)*5,off:rnd(i+4)*10}});
+  function drawLine(l,t){
+    var T=t+l.off,cyc=Math.floor(T/l.period),p=T/l.period-cyc;
+    var horiz=rnd(l.id*3+cyc)>.45,pos=(.12+rnd(l.id*11+cyc*2)*.76);
+    var a=eIO(clamp(p/.42,0,1)),b=eIO(clamp((p-.5)/.42,0,1));
+    if(a<=0)return;
+    var len=horiz?W:H,x0,y0,x1,y1;
+    var s=b*len,e=a*len;
+    if(e<=s)return;
+    if(horiz){y0=y1=pos*H;x0=s;x1=e}else{x0=x1=pos*W;y0=s;y1=e}
+    g.strokeStyle='rgba('+WHITE+',.16)';g.lineWidth=1.5;
+    g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+    if(b<.98){g.fillStyle='rgba('+LIME+',.9)';g.beginPath();g.arc(x1,y1,3.5,0,Math.PI*2);g.fill()}
+  }
+
+  /* Wave field of dots */
+  function drawDots(t){
+    var sp=W<700?36:48;
+    var cx1=W*(.5+.38*Math.sin(t*.23)),cy1=H*(.5+.32*Math.cos(t*.17));
+    var cx2=W*(.5+.4*Math.cos(t*.19+2)),cy2=H*(.5+.36*Math.sin(t*.21+1));
+    for(var y=sp/2;y<H;y+=sp){
+      for(var x=sp/2;x<W;x+=sp){
+        var d1=Math.hypot(x-cx1,y-cy1),d2=Math.hypot(x-cx2,y-cy2);
+        var w=Math.sin(d1*.013-t*1.5)+Math.sin(d2*.011-t*1.1);
+        w=Math.max(0,w*.5);
+        var dm=Math.hypot(x-smx,y-smy),boost=dm<190?(1-dm/190):0;
+        var r=.7+1.9*w*w+boost*2.6;
+        var al=.08+.3*w+boost*.5;
+        g.fillStyle='rgba('+(boost>.15?LIME:WHITE)+','+al.toFixed(3)+')';
+        g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+      }
+    }
+  }
+
+  function drawRipples(now){
+    for(var i=ripples.length-1;i>=0;i--){
+      var q=(now-ripples[i].t)/1400;
+      if(q>=1){ripples.splice(i,1);continue}
+      var e=1-Math.pow(1-q,3);
+      g.strokeStyle='rgba('+LIME+','+(.6*(1-q)).toFixed(3)+')';g.lineWidth=2;
+      g.beginPath();g.arc(ripples[i].x,ripples[i].y,e*260,0,Math.PI*2);g.stroke();
+      g.beginPath();g.arc(ripples[i].x,ripples[i].y,e*160,0,Math.PI*2);g.stroke();
+    }
+  }
+
+  function frame(t){
+    g.clearRect(0,0,W,H);
+    smx+=(mx-smx)*.12;smy+=(my-smy)*.12;
+    drawDots(t);
+    for(var i=0;i<lines.length;i++)drawLine(lines[i],t);
+    for(var j=0;j<shapes.length;j++)drawShape(shapes[j],t);
+    drawRipples(performance.now());
+  }
+  var t0=performance.now();
+  function loop(now){frame((now-t0)/1000);requestAnimationFrame(loop)}
+
+  window.addEventListener('resize',resize);
+  window.addEventListener('pointermove',function(e){if(smx<-5000){smx=e.clientX;smy=e.clientY}mx=e.clientX;my=e.clientY});
+  window.addEventListener('pointerleave',function(){mx=my=-9999});
+  window.addEventListener('pointerdown',function(e){if(!reduce)ripples.push({x:e.clientX,y:e.clientY,t:performance.now()})});
+  smx=-9999;smy=-9999;
+  resize();
+  if(!reduce){requestAnimationFrame(loop)}
+})();
+</script>
 </body>
 </html>
