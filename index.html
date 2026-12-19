@@ -1,617 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LYONMP4 — Video Editing by León</title>
-<meta name="description" content="LYONMP4 is León’s independent video editing portfolio for creators, brands, and businesses worldwide. Long-form, short-form, podcasts, gaming and motion graphics.">
-<meta name="theme-color" content="#080e09">
-<link rel="icon" href="lyonmp4.jpg">
-<meta property="og:type" content="website">
-<meta property="og:title" content="LYONMP4 — Video Editing by León">
-<meta property="og:description" content="Video editing built around your story. Long-form, short-form, podcasts, gaming and motion graphics.">
-<meta property="og:image" content="https://leonpaladino.github.io/lyonmp4-portfolio/leon-outdoor.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="León Paladino, editor de video especializado en marcas personales de negocios. Shorts, Reels, YouTube y motion graphics.">
+<meta name="theme-color" content="#111111">
+<title>Lyonmp4 — Edición de video para marcas personales</title>
 <style>
-:root{
-  color-scheme:dark;
-  --ink:#080e09; --panel:#0f1a11; --panel2:#142016; --line:#2b3d2b;
-  --text:#f3f6ee; --mute:#a8b6a6;
-  --lime:#b4f34d; --teal:#52d6a4; --cream:#efe8d2;
-  --display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
-  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --pad:clamp(1.25rem,4vw,3.5rem);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
-::selection{background:var(--lime);color:var(--ink)}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
-.skip{position:absolute;left:-999px;top:0;background:var(--lime);color:var(--ink);padding:.6rem 1rem;z-index:100}
-.skip:focus{left:1rem;top:1rem}
-main,footer{position:relative;z-index:1}
-
-/* Motion-graphics background */
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,transparent 30%,rgba(8,14,9,.55) 100%)}
-
-/* Header */
-header.top{position:sticky;top:0;z-index:50;background:rgba(8,14,9,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:4.25rem;gap:1rem}
-.brand{display:flex;align-items:center;gap:.75rem;font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
-.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
-nav.main{display:flex;gap:2rem;font-size:.95rem;color:var(--mute)}
-nav.main a{transition:color .2s}
-nav.main a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;padding:.8rem 1.35rem;border-radius:999px;border:1px solid var(--line);transition:background .2s,border-color .2s,color .2s;cursor:pointer;font-family:var(--body);color:var(--text);background:transparent}
-.btn:hover{border-color:var(--lime);color:var(--lime)}
-.btn.solid{background:var(--lime);color:var(--ink);border-color:var(--lime)}
-.btn.solid:hover{background:var(--text);border-color:var(--text);color:var(--ink)}
-.btn.sm{padding:.55rem 1.05rem;font-size:.9rem}
-
-/* Hero */
-.hero{padding:clamp(3rem,7vw,6rem) 0 clamp(2.5rem,5vw,4rem)}
-.status{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--mute);border:1px solid var(--line);background:rgba(8,14,9,.6);padding:.4rem .9rem;border-radius:999px;margin-bottom:1.75rem}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 2.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,243,77,.6)}70%,100%{box-shadow:0 0 0 9px rgba(180,243,77,0)}}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(2.9rem,9.2vw,8.2rem);line-height:.94;letter-spacing:-.045em;max-width:12ch}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
-.w>span{display:inline-block;transform:translateY(110%);animation:up .95s cubic-bezier(.2,.85,.2,1) forwards;animation-delay:calc(var(--i)*.1s + .15s)}
-@keyframes up{to{transform:none}}
-.hero-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2rem;margin-top:2rem}
-.hero-row p{max-width:34rem;color:var(--mute);font-size:1.15rem}
-.hero-row .actions{display:flex;gap:.75rem;flex-wrap:wrap}
-
-.featured{position:relative;display:block;margin-top:clamp(2rem,4vw,3.25rem);border-radius:18px;overflow:hidden;background:var(--panel);aspect-ratio:16/8.2;border:1px solid var(--line);cursor:pointer;width:100%;padding:0;color:inherit;text-align:left;font:inherit}
-.featured img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.featured:hover img{transform:scale(1.035)}
-.featured::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,9,0) 40%,rgba(8,14,9,.9) 100%)}
-.featured .cap{position:absolute;left:clamp(1rem,2.5vw,2rem);bottom:clamp(1rem,2.5vw,1.8rem);z-index:2;max-width:70%}
-.featured .cap small{display:block;color:var(--lime);font-weight:600;font-size:.85rem;margin-bottom:.3rem}
-.featured .cap strong{font-family:var(--display);font-size:clamp(1.3rem,3vw,2.4rem);line-height:1.1;letter-spacing:-.025em;font-weight:700}
-.playbtn{position:absolute;right:clamp(1rem,2.5vw,2rem);bottom:clamp(1rem,2.5vw,1.8rem);z-index:2;width:76px;height:76px;border-radius:50%;background:var(--lime);display:grid;place-items:center;transition:transform .3s}
-.playbtn svg{width:26px;height:26px;margin-left:4px;fill:var(--ink)}
-.featured:hover .playbtn{transform:scale(1.12)}
-
-/* Timeline strip */
-.timeline{position:relative;margin-top:1.25rem;padding-top:1.7rem;user-select:none}
-.ruler{position:absolute;top:0;left:0;right:0;height:1.1rem;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 3.1%);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
-.track{display:flex;gap:4px;height:3.1rem}
-.clip{display:flex;align-items:center;padding:0 .9rem;border-radius:6px;font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;color:var(--ink);transition:filter .2s;position:relative}
-.clip:hover{filter:brightness(1.1)}
-.clip.c1{flex:46;background:var(--lime)}
-.clip.c2{flex:30;background:var(--cream)}
-.clip.c3{flex:24;background:var(--teal)}
-.clip::after{content:"";position:absolute;inset:auto 0 0 0;height:36%;background:repeating-linear-gradient(90deg,rgba(8,14,9,.28) 0 2px,transparent 2px 5px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
-.playhead{position:absolute;top:0;bottom:-6px;left:0;width:2px;background:var(--text);z-index:3;pointer-events:none;transition:left 2.4s cubic-bezier(.65,0,.25,1)}
-.playhead::before{content:"";position:absolute;top:-1px;left:-6px;width:14px;height:12px;background:var(--text);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
-.playhead.live{transition:none}
-
-/* Kinetic marquee */
-.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(8,14,9,.55);padding:1.4rem 0}
-.mq{display:flex;align-items:center;gap:2.5rem;width:max-content;animation:mq 42s linear infinite;font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,5.5rem);letter-spacing:-.04em;line-height:1;white-space:nowrap}
-.mq span{color:transparent;-webkit-text-stroke:1.5px var(--text)}
-.mq span.f{color:var(--lime);-webkit-text-stroke:0}
-.mq i{width:.38em;height:.38em;background:var(--lime);flex:none;animation:spin 5s cubic-bezier(.7,0,.3,1) infinite}
-.marquee:hover .mq{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
-@keyframes spin{0%,35%{transform:rotate(0)}65%,100%{transform:rotate(180deg)}}
-
-/* Sections */
-section{padding:clamp(4rem,9vw,8rem) 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:clamp(2rem,4vw,3.5rem)}
-h2{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,5.5vw,4.4rem);line-height:1;letter-spacing:-.04em}
-.filters{display:flex;gap:.5rem;flex-wrap:wrap}
-.chip{font:inherit;font-size:.9rem;font-weight:500;color:var(--mute);background:rgba(8,14,9,.6);border:1px solid var(--line);padding:.5rem 1rem;border-radius:999px;cursor:pointer;transition:all .2s}
-.chip:hover{color:var(--text);border-color:var(--text)}
-.chip[aria-pressed="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
-
-/* Work */
-.work-stack{display:grid;gap:1.25rem}
-.vrow{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center}
-.card{position:relative;border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line);cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;display:flex;flex-direction:column;scroll-margin-top:6rem;transition:border-color .3s}
-.card:hover{border-color:var(--lime)}
-.card.wide{width:100%}
-.card.tall{flex:1 1 260px;max-width:340px}
-.card .thumb{position:relative;overflow:hidden;background:#000}
-.card.wide .thumb{aspect-ratio:16/9;max-height:640px;width:100%}
-.card.tall .thumb{aspect-ratio:9/16}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.card:hover img{transform:scale(1.05)}
-.card.wide:hover img{transform:none}
-.card .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,14,9,.3);opacity:0;transition:opacity .3s}
-.card:hover .play,.card:focus-visible .play{opacity:1}
-.card .play span{width:64px;height:64px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
-.card .play svg{width:22px;height:22px;margin-left:3px;fill:var(--ink)}
-.card .meta{padding:1.2rem 1.35rem 1.45rem}
-.card .tag{display:inline-block;font-size:.82rem;font-weight:600;margin-bottom:.45rem}
-.card[data-cat="long"] .tag{color:var(--lime)}
-.card[data-cat="motion"] .tag{color:var(--cream)}
-.card[data-cat="gaming"] .tag{color:var(--teal)}
-.card h3{font-family:var(--display);font-size:1.3rem;line-height:1.2;letter-spacing:-.02em;font-weight:700;margin-bottom:.4rem}
-.card p{color:var(--mute);font-size:.98rem}
-.card.hide{display:none}
-
-/* About */
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:center}
-.photos .p1{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/11;background:var(--panel)}
-.photos .p1 img{width:100%;height:100%;object-fit:cover;object-position:center 8%}
-.about h2{margin-bottom:1.75rem}
-.about p{color:var(--mute);margin-bottom:1.1rem;max-width:38rem}
-.about p:first-of-type{color:var(--text);font-size:1.3rem;line-height:1.5}
-
-/* Services */
-.services{background:rgba(15,26,17,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.svc{border-top:1px solid var(--line)}
-.svc li{list-style:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem;padding:1.7rem 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .35s}
-.svc li:hover{padding-left:1rem}
-.svc li:hover h3{color:var(--lime)}
-.svc h3{font-family:var(--display);font-size:clamp(1.5rem,3vw,2.3rem);letter-spacing:-.03em;font-weight:700;line-height:1.1;transition:color .25s}
-.svc p{color:var(--mute);max-width:32rem}
-
-/* Why */
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2.25rem 2rem}
-.why div{border-left:2px solid var(--lime);padding-left:1.1rem}
-.why h3{font-family:var(--display);font-size:1.2rem;font-weight:700;letter-spacing:-.015em;margin-bottom:.4rem;line-height:1.2}
-.why p{color:var(--mute);font-size:.98rem}
-
-/* Testimonial */
-.quote{background:rgba(15,26,17,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-blockquote{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,3.8vw,3.1rem);line-height:1.15;letter-spacing:-.03em;max-width:28ch}
-.who{display:flex;align-items:center;gap:1rem;margin-top:2.25rem}
-.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--line)}
-.who b{display:block}
-.who span{color:var(--mute);font-size:.95rem}
-
-/* Process */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);position:relative;counter-reset:s}
-.steps::before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:var(--line)}
-.step{position:relative;padding-right:1.5rem}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:var(--ink);border:1px solid var(--lime);color:var(--lime);font-size:.85rem;font-weight:600;position:relative;z-index:1;margin-bottom:1.25rem}
-.step h3{font-family:var(--display);font-size:1.2rem;font-weight:700;letter-spacing:-.015em;margin-bottom:.4rem}
-.step p{color:var(--mute);font-size:.96rem}
-
-/* Contact */
-.contact{border-top:1px solid var(--line)}
-.contact h2{font-size:clamp(2.6rem,8.5vw,7.5rem);letter-spacing:-.05em;line-height:.95;max-width:13ch;margin-bottom:2.5rem}
-.contact .lead{color:var(--mute);margin-bottom:1.5rem;font-size:1.15rem}
-.mail{display:inline-block;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,3.2vw,2.4rem);letter-spacing:-.025em;border-bottom:2px solid var(--lime);padding-bottom:.2rem;transition:color .2s;word-break:break-all}
-.mail:hover{color:var(--lime)}
-.socials{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.5rem;align-items:center}
-#copy-status{color:var(--lime);font-size:.9rem;min-height:1.4em}
-footer{border-top:1px solid var(--line);padding:1.75rem 0;color:var(--mute);font-size:.92rem;background:rgba(8,14,9,.8)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-
-/* Lightbox */
-dialog{border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;padding:var(--pad);color:var(--text)}
-dialog::backdrop{background:rgba(4,7,5,.93);backdrop-filter:blur(6px)}
-dialog[open]{display:grid;place-items:center}
-.frame{width:min(1100px,100%);position:relative}
-.frame.v{width:min(100%,calc(74vh*9/16))}
-.frame .ratio{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
-.frame.v .ratio{aspect-ratio:9/16}
-.frame iframe{width:100%;height:100%;border:0}
-.close{position:absolute;right:0;top:-3rem}
-.frame .vt{margin-top:1rem;font-family:var(--display);font-size:1.2rem;font-weight:700}
-
-/* Responsive */
-@media (max-width:900px){
-  nav.main{display:none}
-  .about{grid-template-columns:1fr}
-  .photos{max-width:420px}
-  .svc li{grid-template-columns:1fr;gap:.4rem}
-  .steps{grid-template-columns:1fr;gap:1.75rem}
-  .steps::before{left:14px;right:auto;top:0;bottom:0;width:1px;height:auto}
-  .step{padding-left:3rem;padding-right:0}
-  .step::before{position:absolute;left:0;top:0;margin:0}
-  .featured{aspect-ratio:16/10}
-  .featured .cap{max-width:62%}
-  .playbtn{width:60px;height:60px}
-  .clip{font-size:.72rem;padding:0 .5rem}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .w>span{transform:none}
-  html{scroll-behavior:auto}
-}
+:root{--bg:#111;--panel:#181818;--ink:#f5f5f5;--muted:#b5b5b5;--accent:#ff642e;--line:#343434;--max:1240px;--font:Inter,Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+button{border:0}h1,h2,h3,p{margin:0}img,video{display:block;max-width:100%}.wrap{width:min(var(--max),calc(100% - 80px));margin-inline:auto}.accent{color:var(--accent)}.quiet{color:var(--muted)}.small{font-size:.875rem}.logo{font-weight:900;font-size:1.65rem;letter-spacing:-.095em;white-space:nowrap;line-height:1}.logo span{color:var(--accent)}
+header{position:sticky;top:0;background:rgba(17,17,17,.93);backdrop-filter:blur(15px);z-index:9;border-bottom:1px solid var(--line)}
+.navbar{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}.nav-links{display:flex;gap:28px;align-items:center;color:#c6c6c6;font-size:.89rem}.nav-links a:hover{color:#fff}.nav-end{display:flex;gap:22px;align-items:center}.lang{display:flex;align-items:center;font-size:.79rem;font-weight:700;gap:5px;color:#737373}.lang button{background:transparent;padding:4px;color:#a3a3a3}.lang button[aria-pressed=true]{color:var(--ink)}.nav-contact{border:1px solid #575757;border-radius:4px;padding:9px 15px;font-size:.85rem;font-weight:700}.nav-contact:hover{border-color:var(--accent);color:var(--accent)}
+.hero{min-height:670px;display:grid;grid-template-columns:1.12fr .88fr;gap:54px;align-items:center;padding-block:78px 82px}.eyebrow{display:flex;align-items:center;gap:10px;font-size:.79rem;font-weight:750;text-transform:uppercase;letter-spacing:.14em;color:#c6c6c6}.eyebrow:before{content:"";height:8px;width:8px;background:var(--accent);transform:rotate(45deg);flex:none}.hero h1{font-size:clamp(3.3rem,6.9vw,6.4rem);line-height:.96;letter-spacing:-.077em;font-weight:900;margin:26px 0}.hero-copy{font-size:1.1rem;color:var(--muted);max-width:515px;line-height:1.65}.buttons{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:51px;padding:12px 23px;border-radius:4px;font-weight:800;font-size:.92rem;transition:background .2s,transform .2s,border .2s}.btn:hover{transform:translateY(-2px)}.btn-main{background:var(--accent);color:#111}.btn-main:hover{background:#ff875e}.btn-secondary{border:1px solid #575757;color:#eee;background:transparent}.btn-secondary:hover{border-color:#eee}
+.visual{position:relative;aspect-ratio:1/1.04;min-height:340px;isolation:isolate;overflow:hidden;border:1px solid #373737;background:#151515;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;padding:23px;box-shadow:0 24px 80px #0004}
+.visual:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% 28%,#ab3b1c60,transparent 58%),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:auto,25px 25px,25px 25px;mask-image:linear-gradient(black,black,transparent)}
+.visual-top{position:relative;display:flex;justify-content:space-between;color:#aaa;font-weight:700;letter-spacing:.12em;font-size:.7rem}.visual-top span:last-child{color:var(--accent)}.visual-center{position:relative;z-index:1;min-height:160px;flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden}.motion-type{font-size:clamp(3.4rem,6.5vw,6.2rem);font-weight:950;letter-spacing:-.09em;line-height:.83;transform:rotate(-8deg);position:relative;text-shadow:6px 9px 0 #0004}.motion-type span{display:block;color:var(--accent);-webkit-text-stroke:0}.motion-type .outlined{color:transparent;-webkit-text-stroke:1px #e7e7e7}.motion-type:after{content:"";position:absolute;width:114%;height:2px;background:var(--accent);left:-7%;top:52%;z-index:-1;transform:rotate(10deg)}.visual-center .corner{position:absolute;width:22px;height:22px;border-color:#888;border-style:solid}.corner.tl{left:7%;top:12%;border-width:1px 0 0 1px}.corner.br{right:7%;bottom:12%;border-width:0 1px 1px 0}
+.timeline{position:relative;padding:14px 12px 12px;border:1px solid #454545;border-radius:5px;background:#101010}.timeline-header{display:flex;justify-content:space-between;color:#b3b3b3;font-size:.65rem;font-weight:700;letter-spacing:.06em;margin-bottom:10px}.track{height:20px;background:#252525;border-radius:2px;margin-top:5px;display:flex;gap:3px;overflow:hidden}.clip{height:100%;border-radius:2px;background:#5f382d;border:1px solid #9c543b;display:flex;align-items:center;padding-left:5px;font-size:.57rem;color:#ffc9b8;white-space:nowrap;overflow:hidden}.track:nth-child(3) .clip{background:#343434;border-color:#585858;color:#ccc}.track:nth-child(4) .clip{background:#223e34;border-color:#3b7158;color:#9bc4b0}.playhead{position:absolute;left:52%;top:27px;bottom:8px;width:1px;background:var(--accent);box-shadow:0 0 10px var(--accent)}.playhead:before{content:"";position:absolute;left:-4px;top:-3px;width:9px;height:7px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 45%,50% 100%,0 45%)}
+.ribbon{border-block:1px solid var(--line);background:#151515}.ribbon-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 0;color:#bbb;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.ribbon em{font-style:normal;color:var(--accent);font-size:1.3rem}
+section.section{padding:92px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:32px}.section-head h2,.about h2,.contact h2{font-size:clamp(2.4rem,5.2vw,4.2rem);line-height:1.04;letter-spacing:-.062em;font-weight:900}.section-head p{max-width:370px;color:var(--muted);font-size:1rem}
+.work-label{display:flex;align-items:center;gap:12px;margin:30px 0 15px;color:#dedede;font-size:.85rem;font-weight:750;text-transform:uppercase;letter-spacing:.09em}.work-label:after{content:"";height:1px;background:var(--line);flex:1}
+.short-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.long-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.project{min-width:0}.media{border:1px solid #383838;overflow:hidden;border-radius:7px;background:#1b1b1b;position:relative;aspect-ratio:9/14;display:flex;align-items:center;justify-content:center}.long-grid .media{aspect-ratio:16/9}.placeholder{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;text-align:center;padding:16px;position:relative;background:radial-gradient(ellipse at 50% 44%,#ff642e0d,transparent 68%),linear-gradient(135deg,#232323,#181818)}.placeholder:before{content:"";position:absolute;inset:15px;border:1px dashed #4b4b4b;border-radius:4px;pointer-events:none}.placeholder svg{width:43px;height:43px;stroke:#9b9b9b;fill:none;stroke-width:1.4}.placeholder strong{font-size:.9rem;color:#bfbfbf}.placeholder span{font-size:.76rem;color:#a5a5a5}.project-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:13px 0 8px}.project-meta h3{font-size:1.05rem;letter-spacing:-.025em}.project-meta small{color:#a9a9a9;font-size:.78rem}.project-meta .format{white-space:nowrap;border:1px solid #434343;padding:4px 7px;border-radius:3px;color:#aaa;font-size:.68rem;font-weight:650}.media iframe,.media video{width:100%;height:100%;border:none;object-fit:contain;background:#000}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.service{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:25px;display:flex;flex-direction:column;min-height:280px}.service svg{width:30px;height:30px;stroke:var(--accent);stroke-width:1.6;fill:none;margin-bottom:24px}.service h3{font-size:1.3rem;letter-spacing:-.035em;margin-bottom:8px}.service p{color:var(--muted);font-size:.95rem;margin-bottom:25px}.service .price{font-size:1.25rem;font-weight:800;margin-top:auto}.price .unit{font-size:.83rem;color:var(--muted);font-weight:400}.pricing{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.price-panel{padding:25px;border:1px solid var(--line);border-radius:6px}.price-panel h3{font-size:1.13rem;margin-bottom:13px}.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #333;color:#d3d3d3;font-size:.92rem}.price-row strong{font-size:1rem;color:#fff;white-space:nowrap}.price-note{font-size:.82rem;color:var(--muted);margin-top:14px}.trial{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#ffd8ca;border:1px solid #ff7746;color:#20130e;padding:22px 25px;border-radius:6px;margin-top:14px}.trial h3{font-size:1.3rem;letter-spacing:-.03em}.trial p{font-size:.9rem;color:#5f3224}.trial .btn{background:#1a1512;color:#fff;white-space:nowrap}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.about p{color:var(--muted);font-size:1.09rem;line-height:1.75;margin-top:20px}.process{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}.step{border-bottom:1px solid var(--line);padding:17px 0;display:grid;grid-template-columns:28px 1fr;gap:16px}.step svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.6;margin-top:3px}.step h3{font-size:1.05rem}.step p{font-size:.9rem;margin:3px 0 0;color:var(--muted);line-height:1.55}
+.contact-area{background:var(--accent);color:#141414;padding:70px 0}.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.contact p{font-size:1.05rem;margin-top:15px;max-width:390px}.contact h2{max-width:600px}.contact .btn{background:#111;color:#fff;margin-top:22px}.socials{display:grid;gap:9px}.social{display:flex;align-items:center;gap:14px;background:#131313;color:#fff;padding:15px 18px;border-radius:5px;min-width:0;text-align:left;transition:transform .15s}.social:hover{transform:translateY(-2px);background:#282828}.social svg{width:24px;height:24px;flex:none}.social-info{min-width:0;display:flex;flex-direction:column;gap:0}.social-info strong{font-size:.86rem;line-height:1.3}.social-info span{font-size:.8rem;color:#bbb;overflow-wrap:anywhere}.social .action{margin-left:auto;color:#bcbcbc;font-size:.75rem;white-space:nowrap}.social .action svg{width:16px;height:16px;stroke:currentColor;fill:none}.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 0;font-size:.8rem;color:#aaa}.footer p{font-size:.8rem}.footer .logo{color:white;font-size:1.25rem}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#111;border-radius:5px;padding:12px 19px;box-shadow:0 10px 30px #0009;z-index:30;font-weight:700;font-size:.9rem}.toast[hidden]{display:none}
+@media(max-width:1000px){.wrap{width:calc(100% - 48px)}.hero{min-height:0;gap:28px;padding-block:60px}.hero h1{font-size:clamp(3.2rem,7vw,5.3rem)}.visual{padding:16px;min-height:300px}.nav-links{gap:18px}.nav-end{gap:12px}.service{padding:19px}.section-head{align-items:flex-start;flex-direction:column;gap:13px}.about{gap:36px}}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.navbar{height:65px;gap:12px}.nav-links{display:none}.nav-contact{padding:8px 10px}.nav-end{gap:13px}.hero{grid-template-columns:1fr;gap:35px;padding-block:48px 38px}.hero h1{font-size:clamp(3rem,10vw,4.7rem);margin:19px 0}.hero-copy{font-size:1rem}.visual{max-width:560px;width:100%;aspect-ratio:1.2/1;min-height:285px;margin-inline:auto}.motion-type{font-size:clamp(3.5rem,12vw,5.3rem)}.ribbon-inner{flex-wrap:wrap;justify-content:center;gap:7px 13px;font-size:.69rem;text-align:center}.ribbon-inner em{font-size:.9rem}.section.section{padding:60px 0}.short-grid{grid-template-columns:1fr 1fr;gap:12px}.long-grid{grid-template-columns:1fr;gap:15px}.short-grid .project:last-child:nth-child(odd){grid-column:auto}.project-meta{flex-direction:column;gap:4px}.project-meta h3{font-size:.91rem}.placeholder{gap:6px;padding:12px}.placeholder:before{inset:9px}.placeholder svg{width:31px;height:31px}.placeholder strong{font-size:.79rem}.placeholder span{font-size:.69rem}.service-grid,.pricing{grid-template-columns:1fr}.service{min-height:205px}.service svg{margin-bottom:14px}.trial{align-items:flex-start;flex-direction:column;padding:18px}.about,.contact{grid-template-columns:1fr;gap:30px}.contact-area{padding:50px 0}.social{padding:13px}.footer{flex-wrap:wrap;gap:10px}.footer p{max-width:66%}}
+@media(max-width:390px){.wrap{width:calc(100% - 28px)}.logo{font-size:1.45rem}.nav-end{gap:8px}.nav-contact{font-size:.76rem}.buttons{gap:9px}.btn{padding:12px 16px}.hero h1{font-size:3.1rem}.visual{min-height:275px}.social .action{display:none}.footer p{max-width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<canvas id="fx" aria-hidden="true"></canvas>
-<div class="vignette" aria-hidden="true"></div>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="LYONMP4 home"><img src="lyonmp4.jpg" alt="">LYONMP4.</a>
-    <nav class="main" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#process">Process</a>
-    </nav>
-    <a class="btn solid sm" href="#contact">Let’s talk</a>
-  </div>
-</header>
-
-<main id="main">
-  <!-- HERO -->
-  <div class="hero" id="top">
-    <div class="wrap">
-      <div class="status"><i></i>Available for projects</div>
-      <h1 aria-label="Video editing built around your story.">
-        <span class="w" aria-hidden="true"><span style="--i:0">Video</span></span>
-        <span class="w" aria-hidden="true"><span style="--i:1">editing</span></span>
-        <span class="w" aria-hidden="true"><span style="--i:2">built</span></span>
-        <span class="w" aria-hidden="true"><span style="--i:3">around</span></span>
-        <span class="w" aria-hidden="true"><span style="--i:4">your</span></span>
-        <span class="w" aria-hidden="true"><span style="--i:5">story.</span></span>
-      </h1>
-      <div class="hero-row">
-        <p>Long-form videos, short-form edits and motion graphics for creators, brands and podcasts.</p>
-        <div class="actions">
-          <a class="btn solid" href="#work">View my work</a>
-          <a class="btn" href="#contact">Let’s talk</a>
-        </div>
-      </div>
-
-      <button class="featured" data-video="Rcq45dmue14" data-title="Just do it." aria-label="Play featured edit: Just do it.">
-        <img src="https://i.ytimg.com/vi/Rcq45dmue14/hqdefault.jpg" alt="Thumbnail of the featured edit" fetchpriority="high">
-        <div class="cap"><small>Featured edit</small><strong>Just do it.</strong></div>
-        <span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span>
-      </button>
-
-      <div class="timeline" id="timeline" aria-label="Work categories">
-        <div class="ruler" aria-hidden="true"></div>
-        <div class="playhead" id="playhead" aria-hidden="true"></div>
-        <div class="track">
-          <a class="clip c1" href="#long-form">Long-form content</a>
-          <a class="clip c2" href="#motion">Motion graphics</a>
-          <a class="clip c3" href="#gaming">Gaming &amp; streaming</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="mq">
-      <span class="f">Short-form</span><i></i><span>Long-form</span><i></i><span class="f">Podcasts</span><i></i><span>Gaming</span><i></i><span class="f">Commercial</span><i></i><span>Motion graphics</span><i></i>
-      <span class="f">Short-form</span><i></i><span>Long-form</span><i></i><span class="f">Podcasts</span><i></i><span>Gaming</span><i></i><span class="f">Commercial</span><i></i><span>Motion graphics</span><i></i>
-    </div>
-  </div>
-
-  <!-- WORK -->
-  <section id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Selected work.</h2>
-        <div class="filters" role="group" aria-label="Filter work">
-          <button class="chip" data-f="all" aria-pressed="true">All</button>
-          <button class="chip" data-f="long" aria-pressed="false">Long-form</button>
-          <button class="chip" data-f="motion" aria-pressed="false">Motion graphics</button>
-          <button class="chip" data-f="gaming" aria-pressed="false">Gaming &amp; streaming</button>
-        </div>
-      </div>
-
-      <div class="work-stack">
-        <button class="card wide" id="long-form" data-cat="long" data-video="1BWCuAFdSaY" data-title="Who Is Álvaro? The Story Behind Voltra">
-          <div class="thumb"><img loading="lazy" width="1672" height="941" src="voltra-cover.png" alt="Who Is Álvaro? The Story Behind Voltra"><div class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></div></div>
-          <div class="meta"><span class="tag">Long-form content · Interview editing</span><h3>Who Is Álvaro? The Story Behind Voltra</h3><p>Long-form edit that follows Álvaro’s story and the origins of Voltra.</p></div>
-        </button>
-
-        <div class="vrow">
-          <button class="card tall" id="motion" data-cat="motion" data-vertical="1" data-video="UZmyuLJkNvI" data-title="Graphic Motion Example">
-            <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/UZmyuLJkNvI/oar2.jpg" alt="Graphic Motion Example"><div class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></div></div>
-            <div class="meta"><span class="tag">Motion graphics · Motion design</span><h3>Graphic Motion Example</h3><p>A short motion graphics example showcasing animation and timing.</p></div>
-          </button>
-
-          <button class="card tall" data-cat="motion" data-vertical="1" data-video="5WAUBGpYYZo" data-title="Graphic Motions">
-            <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/5WAUBGpYYZo/maxresdefault.jpg" alt="Graphic Motions"><div class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></div></div>
-            <div class="meta"><span class="tag">Motion graphics · Motion design</span><h3>Graphic Motions</h3><p>A motion graphics study in a six-second format.</p></div>
-          </button>
-
-          <button class="card tall" id="gaming" data-cat="gaming" data-vertical="1" data-video="O5noXnFrY9E" data-title="JuanGames y Noxus fuera de contexto">
-            <div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/O5noXnFrY9E/oar2.jpg" alt="JuanGames y Noxus fuera de contexto"><div class="play"><span><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span></div></div>
-            <div class="meta"><span class="tag">Gaming &amp; streaming · Gaming highlights</span><h3>JuanGames y Noxus fuera de contexto</h3><p>Short-form edit that cuts together out-of-context moments from JuanGames and Noxus.</p></div>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" style="padding-top:0">
-    <div class="wrap about">
-      <div class="photos">
-        <div class="p1"><img loading="lazy" src="leon-outdoor.jpg" width="1192" height="1600" alt="León wearing a suit outdoors"></div>
-      </div>
-      <div>
-        <h2>About me.</h2>
-        <p>I’m León, a freelance video editor and the creative mind behind LYONMP4.</p>
-        <p>I specialize in crafting engaging, high-quality content for creators, brands, and businesses worldwide. From short-form content and podcasts to YouTube videos and gaming highlights, I combine creative storytelling, dynamic visuals, and attention to detail to bring every project to life.</p>
-        <p>My mission is to elevate your content, strengthen your digital presence, and give you more time to focus on what you do best.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services" class="services">
-    <div class="wrap">
-      <div class="sec-head"><h2>What I do.</h2></div>
-      <ul class="svc">
-        <li><h3>Short-form editing</h3><p>Engaging Reels, TikToks and YouTube Shorts.</p></li>
-        <li><h3>Long-form editing</h3><p>YouTube videos with compelling storytelling.</p></li>
-        <li><h3>Podcast editing</h3><p>Turning conversations into engaging content.</p></li>
-        <li><h3>Gaming &amp; streaming</h3><p>Stream highlights and gaming videos.</p></li>
-        <li><h3>Commercial editing</h3><p>Professional content for brands and businesses.</p></li>
-        <li><h3>Motion graphics</h3><p>Dynamic typography and visual animations.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- WHY -->
-  <section id="why">
-    <div class="wrap">
-      <div class="sec-head"><h2>Why work with me?</h2></div>
-      <div class="why">
-        <div><h3>Fast turnaround</h3><p>Reliable delivery without compromising quality.</p></div>
-        <div><h3>Retention-focused editing</h3><p>Editing designed to keep viewers engaged.</p></div>
-        <div><h3>Clear communication</h3><p>Transparent and consistent communication.</p></div>
-        <div><h3>Custom editing style</h3><p>Every video tailored to your brand and audience.</p></div>
-        <div><h3>Long-term collaboration</h3><p>Consistent support for your content needs.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIAL -->
-  <section class="quote" aria-label="Testimonial">
-    <div class="wrap">
-      <blockquote lang="es">“León es un chico muy profesional, sabe lo que hace, y cumplió con lo que queríamos, estamos felices con los reels que nos editó”</blockquote>
-      <div class="who">
-        <img loading="lazy" src="fiphsa-logo.jpg" alt="Ferretería FIPHSA logo">
-        <div><b lang="es">Ferretería FIPHSA</b><span>Buenos Aires, Argentina</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section id="process">
-    <div class="wrap">
-      <div class="sec-head"><h2>How I work.</h2></div>
-      <div class="steps">
-        <div class="step"><h3>Discovery</h3><p>We discuss your goals, audience and creative vision.</p></div>
-        <div class="step"><h3>Footage &amp; brief</h3><p>You provide the footage, references and requirements.</p></div>
-        <div class="step"><h3>Editing</h3><p>I transform your footage into engaging content.</p></div>
-        <div class="step"><h3>Feedback &amp; revisions</h3><p>We refine the edit based on your feedback.</p></div>
-        <div class="step"><h3>Final delivery</h3><p>You receive your finished, ready-to-publish video.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Let’s create something great together.</h2>
-      <p class="lead">Have a project in mind? Send me a message.</p>
-      <a class="mail" href="mailto:contact.lyonmp4@gmail.com">contact.lyonmp4@gmail.com</a>
-      <div class="socials">
-        <a class="btn solid" href="https://x.com/lyonmp4" target="_blank" rel="noopener">Start a project</a>
-        <a class="btn" href="https://www.instagram.com/leonpaladinoo/" target="_blank" rel="noopener">Instagram</a>
-        <a class="btn" href="https://x.com/lyonmp4" target="_blank" rel="noopener">X</a>
-        <a class="btn" href="https://www.youtube.com/@lyonmp4" target="_blank" rel="noopener">YouTube</a>
-        <button class="btn" id="discord" type="button" title="Copy Discord username">Discord</button>
-        <span id="copy-status" role="status"></span>
-      </div>
-    </div>
-  </section>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.7" r="1.25" fill="currentColor"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22H17l-4.9-6.9L6 22H2.9l7.3-8.4L.8 2h6.4l4.5 6.3L18.9 2Zm-1.1 18h1.7L6.2 3.9H4.4L17.8 20Z"/></symbol>
+<symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.7 5.1a18 18 0 0 0-4.4-1.4l-.6 1.2a16.2 16.2 0 0 0-5.4 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.5 9.2.7 13.2 1.1 17.1a18.2 18.2 0 0 0 5.4 2.7l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.4 0l.5.4-1.9.9 1.2 2a18.2 18.2 0 0 0 5.4-2.7c.5-4.5-.8-8.5-3.2-12ZM8.6 14.7c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm6.8 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="m10 8 5 4-5 4Z" stroke-linejoin="round"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4m-2-14 5 3-5 3z" stroke-linejoin="round"/></symbol>
+<symbol id="i-motion" viewBox="0 0 24 24"><path d="M3 18 10 5l7 13H3Z"/><circle cx="17" cy="9" r="5"/><path d="M14 21h7"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 9h4M3 15h4M17 9h4M17 15h4m-7-6 4 3-4 3Z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H5l1.7-3A8 8 0 1 1 20 11Z"/><path d="M8 11h8"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 15h6v6h-6zM9 6h6a3 3 0 0 1 3 3v6M6 9v6a3 3 0 0 0 3 3h6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 6-6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M16 7V4H4v12h3"/></symbol>
+</svg>
+<header><div class="wrap navbar"><a href="#inicio" class="logo" aria-label="Lyonmp4">LYONMP4<span>.</span></a><nav class="nav-links" aria-label="Navegación principal"><a href="#trabajos" data-es="Portafolio" data-en="Work">Portafolio</a><a href="#servicios" data-es="Servicios y precios" data-en="Services & pricing">Servicios y precios</a><a href="#sobre-mi" data-es="Sobre mí" data-en="About">Sobre mí</a></nav><div class="nav-end"><div class="lang" aria-label="Idioma / Language"><button type="button" aria-pressed="true" data-lang="es">ES</button><span>/</span><button type="button" aria-pressed="false" data-lang="en">EN</button></div><a class="nav-contact" href="#contacto" data-es="Contactame" data-en="Contact me">Contactame</a></div></div></header>
+<main id="inicio">
+<div class="wrap hero">
+<div><div class="eyebrow" data-es="Edición de video para marcas personales" data-en="Video editing for personal brands">Edición de video para marcas personales</div>
+<h1><span data-es="Tu mensaje." data-en="Your message.">Tu mensaje.</span><br><span data-es="Mi edición." data-en="My editing.">Mi edición.</span><br><span class="accent" data-es="Más impacto." data-en="More impact.">Más impacto.</span></h1>
+<p class="hero-copy" data-es="Transformo tus ideas en contenido visual que capta la atención y comunica el valor de tu negocio. Shorts, YouTube y motion graphics para marcas personales." data-en="I turn your ideas into visual content that captures attention and communicates the value of your business. Shorts, YouTube and motion graphics for personal brands.">Transformo tus ideas en contenido visual que capta la atención y comunica el valor de tu negocio. Shorts, YouTube y motion graphics para marcas personales.</p>
+<div class="buttons"><a href="#trabajos" class="btn btn-main" data-es="Ver portafolio" data-en="View portfolio">Ver portafolio</a><a href="#contacto" class="btn btn-secondary" data-es="Hablemos de tu proyecto" data-en="Let's talk about your project">Hablemos de tu proyecto</a></div></div>
+<div class="visual" aria-label="Concepto visual de edición y motion graphics"><div class="visual-top"><span>LYONMP4 / STUDIO</span><span>● REC</span></div><div class="visual-center"><div class="corner tl"></div><div class="motion-type" aria-hidden="true">MAKE<span>IT</span><span class="outlined">MATTER.</span></div><div class="corner br"></div></div><div class="timeline" aria-hidden="true"><div class="timeline-header"><span>EDIT / SEQUENCE</span><span>00:00:18:24</span></div><div class="track"><div class="clip" style="width:30%">HOOK</div><div class="clip" style="width:42%">STORY</div><div class="clip" style="width:28%">CTA</div></div><div class="track"><div class="clip" style="width:19%">B-ROLL</div><div class="clip" style="width:34%">MOTION</div><div class="clip" style="width:47%">GRAPHICS</div></div><div class="track"><div class="clip" style="width:100%">AUDIO ▂▅▃▆▂▇▅▃▂▅▇▃▅▂▆▅▂▇▃▅▂▆▃▂▅▇▂▆▁▃</div></div><div class="playhead"></div></div></div>
+</div>
+<div class="ribbon"><div class="wrap ribbon-inner"><span>Short-form</span><em>✳</em><span>Long-form</span><em>✳</em><span>Motion graphics</span><em>✳</em><span>Storytelling</span></div></div>
+<section class="section" id="trabajos"><div class="wrap"><div class="section-head"><h2 data-es="Mis trabajos." data-en="Selected work.">Mis trabajos.</h2><p data-es="Edición enfocada en claridad, ritmo y una identidad visual que acompaña cada mensaje." data-en="Editing focused on clarity, pacing and a visual identity that supports every message.">Edición enfocada en claridad, ritmo y una identidad visual que acompaña cada mensaje.</p></div><div class="work-label" data-es="Contenido vertical · Reels, Shorts y TikTok" data-en="Vertical content · Reels, Shorts & TikTok">Contenido vertical · Reels, Shorts y TikTok</div><div class="short-grid" id="short-projects"></div><div class="work-label" data-es="Contenido horizontal · YouTube" data-en="Horizontal content · YouTube">Contenido horizontal · YouTube</div><div class="long-grid" id="long-projects"></div></div></section>
+<section class="section" id="servicios"><div class="wrap"><div class="section-head"><h2 data-es="Contenido con intención." data-en="Content with purpose.">Contenido con intención.</h2><p data-es="Adaptado a tu marca, tu audiencia y tus objetivos." data-en="Tailored to your brand, audience and goals.">Adaptado a tu marca, tu audiencia y tus objetivos.</p></div>
+<div class="service-grid">
+<article class="service"><svg aria-hidden="true"><use href="#i-phone"/></svg><h3>Short-form</h3><p data-es="Reels, TikTok y Shorts de hasta 60 segundos. Hooks, cortes dinámicos, subtítulos y ritmo visual." data-en="Reels, TikTok and Shorts up to 60 seconds. Hooks, dynamic cuts, captions and visual pacing.">Reels, TikTok y Shorts de hasta 60 segundos. Hooks, cortes dinámicos, subtítulos y ritmo visual.</p><div class="price"><span data-es="Desde" data-en="From">Desde</span> $20 <span class="unit">USD</span></div></article>
+<article class="service"><svg aria-hidden="true"><use href="#i-monitor"/></svg><h3>Long-form</h3><p data-es="Videos de YouTube con storytelling, limpieza de audio y una edición que acompaña la narrativa." data-en="YouTube videos with storytelling, audio cleanup and editing that supports the narrative.">Videos de YouTube con storytelling, limpieza de audio y una edición que acompaña la narrativa.</p><div class="price"><span data-es="Desde" data-en="From">Desde</span> $35 <span class="unit">USD</span></div></article>
+<article class="service"><svg aria-hidden="true"><use href="#i-motion"/></svg><h3>Motion graphics</h3><p data-es="Gráficos, tipografía cinética y animaciones personalizadas para convertir ideas en algo visual." data-en="Graphics, kinetic typography and custom animations to make ideas more visual.">Gráficos, tipografía cinética y animaciones personalizadas para convertir ideas en algo visual.</p><div class="price"><span data-es="Cotización personalizada" data-en="Custom quote">Cotización personalizada</span></div></article>
+</div>
+<div class="pricing">
+<div class="price-panel"><h3 data-es="Shorts individuales · hasta 60 s" data-en="Individual shorts · up to 60s">Shorts individuales · hasta 60 s</h3><div class="price-row"><span data-es="Básico" data-en="Essential">Básico</span><strong>$20</strong></div><div class="price-row"><span data-es="Avanzado" data-en="Advanced">Avanzado</span><strong>$30</strong></div><div class="price-row"><span>Premium</span><strong>$45</strong></div><p class="price-note" data-es="Básico: cortes, subtítulos y música. Avanzado: B-roll, SFX y motion graphics. Premium: animación personalizada y storytelling visual." data-en="Essential: cuts, captions and music. Advanced: B-roll, SFX and motion graphics. Premium: custom animation and visual storytelling.">Básico: cortes, subtítulos y música. Avanzado: B-roll, SFX y motion graphics. Premium: animación personalizada y storytelling visual.</p></div>
+<div class="price-panel"><h3 data-es="Packs mensuales · shorts avanzados" data-en="Monthly packages · advanced shorts">Packs mensuales · shorts avanzados</h3><div class="price-row"><span data-es="4 shorts" data-en="4 shorts">4 shorts</span><strong>$110</strong></div><div class="price-row"><span>8 shorts</span><strong>$210</strong></div><div class="price-row"><span>12 shorts</span><strong>$300</strong></div><div class="price-row"><span>20 shorts</span><strong>$480</strong></div><div class="price-row"><span>30 shorts</span><strong>$690</strong></div><p class="price-note" data-es="Precios en USD. Dos revisiones incluidas por video. Videos largos según duración final, material crudo y complejidad." data-en="Prices in USD. Two revisions per video. Long-form quotes depend on final duration, raw footage and complexity.">Precios en USD. Dos revisiones incluidas por video. Videos largos según duración final, material crudo y complejidad.</p></div>
+</div><div class="trial"><div><h3 data-es="Tu primer short avanzado por $15." data-en="Your first advanced short for $15.">Tu primer short avanzado por $15.</h3><p data-es="Oferta para nuevos clientes, una vez por cliente. Sin compromiso mensual." data-en="New-client offer, once per client. No monthly commitment.">Oferta para nuevos clientes, una vez por cliente. Sin compromiso mensual.</p></div><a class="btn" href="mailto:contact.lyonmp4@gmail.com?subject=Primer%20short%20avanzado" data-es="Solicitar una prueba" data-en="Request a trial">Solicitar una prueba</a></div>
+</div></section>
+<section class="section" id="sobre-mi"><div class="wrap about"><div><div class="eyebrow" data-es="Editor freelance · Argentina" data-en="Freelance video editor · Argentina">Editor freelance · Argentina</div><h2 style="margin-top:18px"><span data-es="Soy León." data-en="I'm León.">Soy León.</span><br><span class="accent" data-es="Tu próximo editor." data-en="Your next editor.">Tu próximo editor.</span></h2><p data-es="Soy León Paladino, editor de video y creador de Lyonmp4. Me especializo en marcas personales de negocios y trabajo con Adobe Premiere Pro para transformar tus grabaciones en piezas profesionales que representen tu identidad." data-en="I'm León Paladino, video editor and creator of Lyonmp4. I specialize in business personal brands and use Adobe Premiere Pro to turn your footage into professional content that reflects your identity.">Soy León Paladino, editor de video y creador de Lyonmp4. Me especializo en marcas personales de negocios y trabajo con Adobe Premiere Pro para transformar tus grabaciones en piezas profesionales que representen tu identidad.</p></div>
+<div class="process"><div class="step"><svg aria-hidden="true"><use href="#i-chat"/></svg><div><h3 data-es="Definimos tu estilo" data-en="We define your style">Definimos tu estilo</h3><p data-es="Me contás qué querés comunicar, tu objetivo y referencias visuales." data-en="Tell me what you want to communicate, your goal and visual references.">Me contás qué querés comunicar, tu objetivo y referencias visuales.</p></div></div><div class="step"><svg aria-hidden="true"><use href="#i-edit"/></svg><div><h3 data-es="Transformo el material" data-en="I edit your footage">Transformo el material</h3><p data-es="Trabajo el ritmo, la narrativa, el sonido y los recursos visuales." data-en="I work on pacing, narrative, audio and visual assets.">Trabajo el ritmo, la narrativa, el sonido y los recursos visuales.</p></div></div><div class="step"><svg aria-hidden="true"><use href="#i-check"/></svg><div><h3 data-es="Revisamos y entrego" data-en="We review and deliver">Revisamos y entrego</h3><p data-es="Ajustamos lo necesario y recibís el video listo para publicar." data-en="We refine the details and you receive a video ready to publish.">Ajustamos lo necesario y recibís el video listo para publicar.</p></div></div></div>
+</div></section>
+<section class="contact-area" id="contacto"><div class="wrap contact"><div><h2 data-es="Hagamos que tu contenido destaque." data-en="Let's make your content stand out.">Hagamos que tu contenido destaque.</h2><p data-es="Contame qué tipo de contenido querés crear y armamos una propuesta para tu marca." data-en="Tell me what kind of content you want to create and we'll build a proposal for your brand.">Contame qué tipo de contenido querés crear y armamos una propuesta para tu marca.</p><a class="btn" href="mailto:contact.lyonmp4@gmail.com?subject=Consulta%20de%20edici%C3%B3n" data-es="Enviar un correo" data-en="Send an email">Enviar un correo</a></div>
+<div class="socials">
+<a class="social" href="https://www.instagram.com/leonpaladinoo/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span class="social-info"><strong>Instagram</strong><span>@leonpaladinoo</span></span><span class="action" data-es="Abrir" data-en="Open">Abrir</span></a>
+<a class="social" href="https://x.com/lyonmp4" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-x"/></svg><span class="social-info"><strong>X / Twitter</strong><span>@lyonmp4</span></span><span class="action" data-es="Abrir" data-en="Open">Abrir</span></a>
+<button type="button" class="social" id="discord-copy"><svg aria-hidden="true"><use href="#i-discord"/></svg><span class="social-info"><strong>Discord</strong><span>leonpaladino_</span></span><span class="action" data-es="Copiar usuario" data-en="Copy username">Copiar usuario</span></button>
+<a class="social" href="mailto:contact.lyonmp4@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="social-info"><strong data-es="Correo" data-en="Email">Correo</strong><span>contact.lyonmp4@gmail.com</span></span><span class="action" data-es="Escribir" data-en="Email">Escribir</span></a>
+</div></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <a href="#top" class="brand" style="font-size:1rem">LYONMP4.</a>
-    <span>Video editing by León</span>
-  </div>
-</footer>
-
-<dialog id="lb" aria-label="Video player">
-  <div class="frame" id="lbFrameBox">
-    <button class="btn sm close" id="lbClose">Close</button>
-    <div class="ratio"><iframe id="lbFrame" title="Video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-    <div class="vt" id="lbTitle"></div>
-    <a class="btn sm" id="lbYT" href="#" target="_blank" rel="noopener" style="margin-top:.75rem">Watch on YouTube</a>
-  </div>
-</dialog>
-
+<footer><div class="wrap footer"><a href="#inicio" class="logo">LYONMP4<span>.</span></a><p>© <span id="year">2026</span> León Paladino · <span data-es="Edición de video" data-en="Video editing">Edición de video</span></p><a href="#inicio" data-es="Volver arriba" data-en="Back to top">Volver arriba</a></div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
 <script>
-(function(){
-  /* ---------- Lightbox ---------- */
-  var lb=document.getElementById('lb'),box=document.getElementById('lbFrameBox'),fr=document.getElementById('lbFrame'),
-      tt=document.getElementById('lbTitle'),yt=document.getElementById('lbYT'),last=null;
-  function open(el){
-    last=el;
-    var id=el.dataset.video;
-    box.classList.toggle('v',el.dataset.vertical==='1');
-    fr.title=el.dataset.title;
-    fr.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
-    tt.textContent=el.dataset.title;
-    yt.href='https://www.youtube.com/watch?v='+id;
-    if(lb.showModal){lb.showModal()}else{lb.setAttribute('open','')}
-  }
-  function close(){
-    fr.removeAttribute('src');
-    if(lb.close){lb.close()}else{lb.removeAttribute('open')}
-    if(last){last.focus()}
-  }
-  document.querySelectorAll('[data-video]').forEach(function(el){el.addEventListener('click',function(){open(el)})});
-  document.getElementById('lbClose').addEventListener('click',close);
-  lb.addEventListener('click',function(e){if(e.target===lb){close()}});
-  lb.addEventListener('cancel',function(){fr.removeAttribute('src');if(last){last.focus()}});
-
-  /* ---------- Filters ---------- */
-  var chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('.card');
-  chips.forEach(function(c){
-    c.addEventListener('click',function(){
-      chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
-      cards.forEach(function(card){card.classList.toggle('hide',c.dataset.f!=='all'&&card.dataset.cat!==c.dataset.f)});
-    });
-  });
-
-  /* ---------- Discord ---------- */
-  var dn='leonpaladino_',st=document.getElementById('copy-status');
-  document.getElementById('discord').addEventListener('click',function(){
-    function done(){st.textContent='Copied '+dn}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(dn).then(done,function(){st.textContent='Discord: '+dn})}
-    else{st.textContent='Discord: '+dn}
-  });
-
-  /* ---------- Timeline playhead ---------- */
-  var tl=document.getElementById('timeline'),ph=document.getElementById('playhead'),rest='34%';
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ph.style.left=rest}else{setTimeout(function(){ph.style.left=rest},700)}
-  tl.addEventListener('pointermove',function(e){
-    var r=tl.getBoundingClientRect();
-    ph.classList.add('live');
-    ph.style.left=Math.max(0,Math.min(r.width,e.clientX-r.left))+'px';
-  });
-  tl.addEventListener('pointerleave',function(){ph.classList.remove('live');ph.style.left=rest});
-
-  /* ---------- Motion-graphics background ---------- */
-  var cv=document.getElementById('fx'),g=cv.getContext('2d');
-  var W=0,H=0,dpr=1,mx=-9999,my=-9999,smx=0,smy=0,ripples=[];
-  var LIME='180,243,77',WHITE='243,246,238',TEAL='82,214,164',CREAM='239,232,210';
-  function rnd(n){var s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)}
-  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-  function eIO(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-  function eOutBack(t){var c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}
-  function eIn(t){return t*t*t}
-  function resize(){
-    dpr=Math.min(window.devicePixelRatio||1,2);
-    W=window.innerWidth;H=window.innerHeight;
-    cv.width=W*dpr;cv.height=H*dpr;
-    g.setTransform(dpr,0,0,dpr,0,0);
-    if(reduce){frame(6)}
-  }
-
-  /* Shape definitions: each loops forever, re-spawning in a new spot each cycle */
-  var kinds=['ring','square','tri','cross','arc','dots','ring','square','tri','cross','arc','dots'];
-  var shapes=kinds.map(function(k,i){
-    return {k:k,id:i+1,period:5.5+rnd(i+3)*3.5,off:rnd(i+9)*8,col:i%3===0?LIME:(i%3===1?WHITE:(i%4===0?TEAL:CREAM)),fill:i%5===2}
-  });
-
-  function drawShape(s,t){
-    var T=t+s.off,cyc=Math.floor(T/s.period),p=(T/s.period)-cyc;
-    var u=Math.min(W,H)/900;
-    var size=(46+rnd(s.id*7+cyc)*86)*Math.max(.6,u);
-    var px=(.06+rnd(s.id*13+cyc*3.1)*.88)*W+(smx-W/2)*-.02*(s.id%4+1);
-    var py=(.08+rnd(s.id*17+cyc*1.7)*.84)*H+(smy-H/2)*-.02*(s.id%4+1);
-    var dir=rnd(s.id*5+cyc)>.5?1:-1;
-    var sc=p<.22?eOutBack(p/.22):(p>.82?1-eIn((p-.82)/.18):1);
-    if(sc<=0.001)return;
-    var rot=(p<.32?0:(p<.72?eIO((p-.32)/.4):1))*Math.PI/2*dir+rnd(s.id+cyc)*.8;
-    var a=.34;
-    g.save();
-    g.translate(px,py);
-    g.strokeStyle='rgba('+s.col+','+a+')';
-    g.fillStyle='rgba('+s.col+','+(s.fill?.14:0)+')';
-    g.lineWidth=2;g.lineJoin='miter';
-    var r=size*.5*sc;
-    if(s.k==='ring'){
-      var st=-Math.PI/2,len;
-      if(p<.5){len=eIO(clamp(p/.5,0,1))*Math.PI*2}else{st+=eIO(clamp((p-.5)/.5,0,1))*Math.PI*2;len=Math.PI*2-(st+Math.PI/2)}
-      g.beginPath();g.arc(0,0,size*.5,st,st+Math.max(0,len));g.stroke();
-      g.beginPath();g.arc(0,0,size*.12*sc,0,Math.PI*2);g.fillStyle='rgba('+s.col+',.5)';g.fill();
-    }else if(s.k==='square'){
-      g.rotate(rot);g.beginPath();g.rect(-r,-r,r*2,r*2);if(s.fill)g.fill();g.stroke();
-      g.beginPath();g.rect(-r*.45,-r*.45,r*.9,r*.9);g.stroke();
-    }else if(s.k==='tri'){
-      g.rotate(rot);g.beginPath();g.moveTo(0,-r);g.lineTo(r*.95,r*.8);g.lineTo(-r*.95,r*.8);g.closePath();if(s.fill)g.fill();g.stroke();
-    }else if(s.k==='cross'){
-      g.rotate(rot);g.lineWidth=3;g.beginPath();g.moveTo(-r,0);g.lineTo(r,0);g.moveTo(0,-r);g.lineTo(0,r);g.stroke();
-    }else if(s.k==='arc'){
-      g.rotate(rot);g.lineWidth=Math.max(6,size*.12);g.lineCap='butt';g.strokeStyle='rgba('+s.col+',.22)';
-      g.beginPath();g.arc(0,0,r,0,Math.PI);g.stroke();
-    }else{
-      g.fillStyle='rgba('+s.col+',.55)';
-      for(var d=0;d<3;d++){
-        var q=clamp(p*4-d*.35,0,1),rr=eOutBack(q)*size*.09*(p>.82?sc:1);
-        if(rr>0){g.beginPath();g.arc((d-1)*size*.3,0,Math.max(0,rr),0,Math.PI*2);g.fill()}
-      }
-    }
-    g.restore();
-  }
-
-  /* Lines that draw on and trim off */
-  var lines=[0,1,2,3,4].map(function(i){return {id:i+1,period:7+rnd(i+21)*5,off:rnd(i+4)*10}});
-  function drawLine(l,t){
-    var T=t+l.off,cyc=Math.floor(T/l.period),p=T/l.period-cyc;
-    var horiz=rnd(l.id*3+cyc)>.45,pos=(.12+rnd(l.id*11+cyc*2)*.76);
-    var a=eIO(clamp(p/.42,0,1)),b=eIO(clamp((p-.5)/.42,0,1));
-    if(a<=0)return;
-    var len=horiz?W:H,x0,y0,x1,y1;
-    var s=b*len,e=a*len;
-    if(e<=s)return;
-    if(horiz){y0=y1=pos*H;x0=s;x1=e}else{x0=x1=pos*W;y0=s;y1=e}
-    g.strokeStyle='rgba('+WHITE+',.16)';g.lineWidth=1.5;
-    g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
-    if(b<.98){g.fillStyle='rgba('+LIME+',.9)';g.beginPath();g.arc(x1,y1,3.5,0,Math.PI*2);g.fill()}
-  }
-
-  /* Wave field of dots */
-  function drawDots(t){
-    var sp=W<700?36:48;
-    var cx1=W*(.5+.38*Math.sin(t*.23)),cy1=H*(.5+.32*Math.cos(t*.17));
-    var cx2=W*(.5+.4*Math.cos(t*.19+2)),cy2=H*(.5+.36*Math.sin(t*.21+1));
-    for(var y=sp/2;y<H;y+=sp){
-      for(var x=sp/2;x<W;x+=sp){
-        var d1=Math.hypot(x-cx1,y-cy1),d2=Math.hypot(x-cx2,y-cy2);
-        var w=Math.sin(d1*.013-t*1.5)+Math.sin(d2*.011-t*1.1);
-        w=Math.max(0,w*.5);
-        var dm=Math.hypot(x-smx,y-smy),boost=dm<190?(1-dm/190):0;
-        var r=.7+1.9*w*w+boost*2.6;
-        var al=.08+.3*w+boost*.5;
-        g.fillStyle='rgba('+(boost>.15?LIME:WHITE)+','+al.toFixed(3)+')';
-        g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
-      }
-    }
-  }
-
-  function drawRipples(now){
-    for(var i=ripples.length-1;i>=0;i--){
-      var q=(now-ripples[i].t)/1400;
-      if(q>=1){ripples.splice(i,1);continue}
-      var e=1-Math.pow(1-q,3);
-      g.strokeStyle='rgba('+LIME+','+(.6*(1-q)).toFixed(3)+')';g.lineWidth=2;
-      g.beginPath();g.arc(ripples[i].x,ripples[i].y,e*260,0,Math.PI*2);g.stroke();
-      g.beginPath();g.arc(ripples[i].x,ripples[i].y,e*160,0,Math.PI*2);g.stroke();
-    }
-  }
-
-  function frame(t){
-    g.clearRect(0,0,W,H);
-    smx+=(mx-smx)*.12;smy+=(my-smy)*.12;
-    drawDots(t);
-    for(var i=0;i<lines.length;i++)drawLine(lines[i],t);
-    for(var j=0;j<shapes.length;j++)drawShape(shapes[j],t);
-    drawRipples(performance.now());
-  }
-  var t0=performance.now();
-  function loop(now){frame((now-t0)/1000);requestAnimationFrame(loop)}
-
-  window.addEventListener('resize',resize);
-  window.addEventListener('pointermove',function(e){if(smx<-5000){smx=e.clientX;smy=e.clientY}mx=e.clientX;my=e.clientY});
-  window.addEventListener('pointerleave',function(){mx=my=-9999});
-  window.addEventListener('pointerdown',function(e){if(!reduce)ripples.push({x:e.clientX,y:e.clientY,t:performance.now()})});
-  smx=-9999;smy=-9999;
-  resize();
-  if(!reduce){requestAnimationFrame(loop)}
-})();
+// ===============================================
+// AGREGÁ TUS VIDEOS ACÁ
+// url: "videos/short-1.mp4" (archivo local) o enlace de YouTube.
+// Opcional: poster: "videos/short-1.jpg"
+// Modificá nameEs/nameEn y detailEs/detailEn para describir cada proyecto.
+// Dejá url: "" para mostrar el espacio pendiente sin un botón engañoso.
+// ===============================================
+const projects = [
+  {type:"short",nameEs:"Business Reel",nameEn:"Business Reel",detailEs:"Contenido educativo",detailEn:"Educational content",url:"",poster:""},
+  {type:"short",nameEs:"Personal Brand",nameEn:"Personal Brand",detailEs:"Storytelling visual",detailEn:"Visual storytelling",url:"",poster:""},
+  {type:"short",nameEs:"Motion Graphics",nameEn:"Motion Graphics",detailEs:"Animaciones personalizadas",detailEn:"Custom animations",url:"",poster:""},
+  {type:"long",nameEs:"Video de YouTube",nameEn:"YouTube video",detailEs:"Edición narrativa",detailEn:"Narrative editing",url:"",poster:""},
+  {type:"long",nameEs:"Podcast / Entrevista",nameEn:"Podcast / Interview",detailEs:"Conversaciones y contenido de valor",detailEn:"Conversations and educational content",url:"",poster:""}
+];
+let lang="es";
+try { const saved=localStorage.getItem("lyon-language"); if(saved==="en"||saved==="es")lang=saved; } catch(_){}
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+function youtubeId(value){try{let url=new URL(value);let host=url.hostname.replace(/^www\./,"");if(host==="youtu.be")return url.pathname.split("/")[1];if(host==="youtube.com"||host==="m.youtube.com"||host==="youtube-nocookie.com"){if(url.pathname==="/watch")return url.searchParams.get("v");return /^\/(shorts|embed|live)\//.test(url.pathname)?url.pathname.split("/")[2]:null}}catch(_){}return null}
+function safeMediaUrl(value){try{const u=new URL(value,document.baseURI);return ["http:","https:","file:"].includes(u.protocol)?u.href:null}catch(_){return null}}
+function renderProjects(){["short","long"].forEach(type=>{const grid=document.getElementById(type+"-projects");grid.replaceChildren();projects.filter(p=>p.type===type).forEach(p=>{const card=el("article","project"),media=el("div","media"),title=lang==="es"?p.nameEs:p.nameEn;const yt=youtubeId(p.url),url=p.url?safeMediaUrl(p.url):null;
+if(yt&&/^[A-Za-z0-9_-]{11}$/.test(yt)){const iframe=el("iframe");iframe.src="https://www.youtube-nocookie.com/embed/"+yt;iframe.title=title;iframe.loading="lazy";iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";iframe.allowFullscreen=true;media.append(iframe)}
+else if(url){const video=el("video");video.controls=true;video.preload="metadata";video.playsInline=true;video.setAttribute("aria-label",title);video.src=url;if(p.poster&&safeMediaUrl(p.poster))video.poster=safeMediaUrl(p.poster);media.append(video)}
+else{const placeholder=el("div","placeholder");const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"),use=document.createElementNS("http://www.w3.org/2000/svg","use");svg.setAttribute("aria-hidden","true");use.setAttribute("href","#i-film");svg.append(use);placeholder.append(svg,el("strong","",lang==="es"?"Video próximamente":"Video coming soon"),el("span","",lang==="es"?"Espacio reservado":"Reserved space"));media.append(placeholder)}
+const meta=el("div","project-meta"),info=el("div");info.append(el("h3","",title),el("small","",lang==="es"?p.detailEs:p.detailEn));meta.append(info,el("span","format",type==="short"?"9:16":"16:9"));card.append(media,meta);grid.append(card)})})}
+function changeLang(newLang){lang=newLang;document.documentElement.lang=lang;document.querySelectorAll("[data-es][data-en]").forEach(n=>{n.textContent=n.dataset[lang]});document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));document.title=lang==="es"?"Lyonmp4 — Edición de video para marcas personales":"Lyonmp4 — Video editing for personal brands";try{localStorage.setItem("lyon-language",lang)}catch(_){}renderProjects()}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>changeLang(b.dataset.lang)));
+let toastTimer;function toast(message){const n=document.getElementById("toast");n.textContent=message;n.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.hidden=true,2800)}
+document.getElementById("discord-copy").addEventListener("click",async()=>{try{if(!navigator.clipboard)throw new Error("clipboard unavailable");await navigator.clipboard.writeText("leonpaladino_");toast(lang==="es"?"Usuario copiado: leonpaladino_":"Username copied: leonpaladino_")}catch(_){window.prompt(lang==="es"?"Copiá mi usuario de Discord:":"Copy my Discord username:","leonpaladino_")}});
+document.getElementById("year").textContent=new Date().getFullYear();changeLang(lang);
 </script>
 </body>
 </html>
